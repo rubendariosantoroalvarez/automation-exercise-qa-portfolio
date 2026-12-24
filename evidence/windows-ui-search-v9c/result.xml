@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="32.283" timestamp="2026-12-23T20:10:55.391363-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_search_filters" name="test_search_known_product[UI-024-blue-top]" time="22.768" /><testcase classname="tests.ui.test_search_filters" name="test_search_known_product[UI-025-men-tshirt]" time="8.850"><failure message="AssertionError: Expected public product label absent by exact membership; see bounded diagnostic">tests\ui\test_search_filters.py:18: in test_search_known_product
+    enforce_search_exact(expected,catalog.listings())
+pages\catalog.py:80: in enforce_search_exact
+    raise AssertionError("Expected public product label absent by exact membership; see bounded diagnostic")
+E   AssertionError: Expected public product label absent by exact membership; see bounded diagnostic</failure></testcase></testsuite></testsuites>

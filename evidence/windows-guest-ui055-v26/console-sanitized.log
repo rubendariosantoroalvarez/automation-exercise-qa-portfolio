@@ -1,0 +1,22 @@
+GLOBAL external inventory copies=23 temps=26 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 23 known copies, 26 temporary parents, zero recovery/profile entries
+tests/ui/test_cart.py::test_ui_055_cart_persists_across_refresh
+
+- generated xml file: QA_ROOT\portfolio-guest-v26\automation-exercise-qa-portfolio\reports\ui-guest_persistence-v26.xml -
+1 test collected in 0.03s
+PRE guard hostKiB=11304248 wslKiB=9160188 pswpout=63422
+PRE guard hostKiB=11313784 wslKiB=9159808 pswpout=63422
+PRE guard hostKiB=11306368 wslKiB=9158928 pswpout=63422
+DISPATCH only exact UI055
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 23 known copies, 26 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-guest-v26\automation-exercise-qa-portfolio\reports\ui-guest_persistence-v26.xml -
+1 passed in 23.58s
+RUN exit=0 elapsed_seconds=25.266688
+POST guard hostKiB=11337424 wslKiB=9161232 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

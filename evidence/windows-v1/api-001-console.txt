@@ -1,0 +1,9 @@
+{"method": "GET", "endpoint": "/api/productsList", "http": 200, "responseCode": 200, "elapsed_ms": 1820, "sequence": 1}
+.
+- generated xml file: QA_ROOT\private-api-smoke-v1\result.xml -
+- Generated html report: file:///QA_ROOT/private-api-smoke-v1/result.html -
+1 passed in 1.90s
+API_EXIT=0 ELAPSED_S=3.92
+POST_HOST_KIB=8357832 POST_WSL_KIB=8920472 POST_pswpout=54328
+JUNIT tests=1 failures=0 errors=0 skipped=0 time=1.914
+

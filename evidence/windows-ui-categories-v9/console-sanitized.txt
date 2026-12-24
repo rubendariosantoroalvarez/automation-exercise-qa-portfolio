@@ -1,0 +1,16 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+..FQA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+_____________________ test_categories[UI-034-women-saree] _____________________
+tests\ui\test_search_filters.py:38: in test_categories
+    assert heading.casefold() in catalog.text(".features_items .title").casefold()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+- generated xml file: QA_ROOT\portfolio-v9-detail\automation-exercise-qa-portfolio\reports\ui-categories-v9.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_search_filters.py::test_categories[UI-034-women-saree]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 2 passed in 45.79s

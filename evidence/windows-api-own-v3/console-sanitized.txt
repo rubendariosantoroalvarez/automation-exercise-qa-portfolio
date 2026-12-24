@@ -1,0 +1,12 @@
+{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 201, "elapsed_ms": 2343, "sequence": 1}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 541, "sequence": 2}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 464, "sequence": 3}
+.{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 672, "sequence": 4}
+.{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 400, "elapsed_ms": 844, "sequence": 5}
+.{"method": "PUT", "endpoint": "/api/updateAccount", "http": 200, "responseCode": 200, "elapsed_ms": 827, "sequence": 6}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 807, "sequence": 7}
+.{"method": "DELETE", "endpoint": "/api/deleteAccount", "http": 200, "responseCode": 200, "elapsed_ms": 579, "sequence": 8}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 669, "sequence": 9}
+.
+- generated xml file: QA_ROOT\private-api-own-v3\result.xml -
+7 passed in 17.11s

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="28.084" timestamp="2026-12-23T21:40:34.993979-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_cart" name="test_ui_051_two_distinct_products" time="28.034" /></testsuite></testsuites>

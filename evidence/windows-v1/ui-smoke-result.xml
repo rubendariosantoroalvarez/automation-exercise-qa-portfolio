@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="23.841" timestamp="2026-12-23T18:58:19.103233-03:00" hostname="redacted-host"><testcase classname="tests.ui.test_navigation" name="test_ui_001_home_heading" time="23.191"><failure message="assert 0 &gt; 0&#10; +  where 0 = len([])&#10; +    where [] = featured_names()&#10; +      where featured_names = &lt;pages.home.Home object at ADDR_REDACTED&gt;.featured_names">tests\ui\test_navigation.py:13: in test_ui_001_home_heading
+    assert len(home.featured_names()) &gt; 0
+E   assert 0 &gt; 0
+E    +  where 0 = len([])
+E    +    where [] = featured_names()
+E    +      where featured_names = &lt;pages.home.Home object at ADDR_REDACTED&gt;.featured_names</failure></testcase></testsuite></testsuites>

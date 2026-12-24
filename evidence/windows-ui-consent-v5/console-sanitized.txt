@@ -1,0 +1,6 @@
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+s
+- generated xml file: QA_ROOT\portfolio-v5-consent\automation-exercise-qa-portfolio\reports\ui-consent-v5.xml -
+=========================== short test summary info ===========================
+SKIPPED [1] tests\ui\test_navigation.py:9: CONSENT_BLOCKED: dedicated profile not initially blank; no site navigation
+1 skipped in 3.88s

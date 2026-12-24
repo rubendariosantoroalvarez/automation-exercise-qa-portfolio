@@ -1,0 +1,5 @@
+# Windows Selenium V11D search pending — 2026-12-23 UTC
+Independent V11D verified source delta SHA256 d3c6d4f236f674d667802c5aedda9a97a4da9a467c6a9cf8f36d2780d1dfa78e. Exact COMMANDS-V11D.json search_pending argv, static collection5 UI027 Winter Top,028 Summer White Top,029 Fancy Green Top,030 case-insensitive,031 nonexistent. No UI024–026 or other approved/failed case repeated.
+Real 5 PASS,0 fail/skip/error, exit0 pytest54.05s JUnit54.051s wall55.3504475s. Original strict casefold product-name membership and empty-result oracle unchanged, no ad stripping. Current 40 distinct read-only cases: 36 PASS,4 FAIL (019,021,025,026). Historical 034/035 strict oracle failures retained separately from corrected category-oracle passes.
+One normal consent authorized only in fresh dedicated temporary QA profile, verified blank, normal quit/profile removed; related processes0 and dedicated profile directories0.
+Guard KiB host11003372/10983788/10985768 WSL9167156/9165700/9162460 pswpout63422 all; post10987348/9166452 same. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. No mutation, payment, personal browser, or publication.

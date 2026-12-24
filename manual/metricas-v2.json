@@ -1,0 +1,17 @@
+{
+  "fecha_utc": "2026-12-23",
+  "suite": "manual",
+  "diseñados": 86,
+  "objetivos_intentados_observación_guiada": 16,
+  "ejecutados_observación_guiada": 15,
+  "aprobados": 15,
+  "fallidos": 0,
+  "bloqueados": 1,
+  "no_ejecutados": 70,
+  "defectos_confirmados": 0,
+  "cobertura_ejecucion_pct": 17.44,
+  "cobertura_intentos_pct": 18.6,
+  "aprobacion_sobre_ejecutados_pct": 100.0,
+  "aprobacion_sobre_intentados_pct": 93.75,
+  "nota": "Dos recorridos guiados con navegador real: V1 diez aprobados; V2 cinco aprobados y un intento bloqueado sin aserción final. No es ejecución humana manual ni validación total."
+}

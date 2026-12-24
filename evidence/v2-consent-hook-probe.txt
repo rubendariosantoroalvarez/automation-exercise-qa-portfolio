@@ -1,0 +1,2 @@
+SKIPPED [1] .venv/lib/python3.12/site-packages/pluggy/_execution.py:64: CONSENT_BLOCKED: known privacy prompt; no consent action taken
+1 skipped in 0.03s

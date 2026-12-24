@@ -1,0 +1,5 @@
+# Windows Selenium V10 categories_pending — 2026-12-23 UTC
+V10 delta SHA256 8c6ff5a9c491cc753d99da7f541bffbac8029fc39dfec53575dab1b7dff3371b, verified independent copy. Exact COMMANDS-V10.json categories_pending argv, collection4 UI035–038 only. No prior approved or failed case repeated.
+1 FAIL UI035, 3 NOT RUN UI036–038 fail-fast, 0 pass/skip/error. Exit1 pytest31.54s JUnit31.542s wall33.031409s. Strict heading casefold membership expected "Men - Tshirts" vs observed "Men -  Tshirts PRODUCTS" (two spaces after hyphen), paths expected/actual /category_products/3 equal. Rendered whitespace discrepancy, not wrong navigation; no confirmed product defect, original oracle retained. No retry.
+One authorized normal UI consent in fresh dedicated read-only QA profile, verified blank, normal quit/profile removed, zero remaining related Chrome processes and dedicated profile directories.
+Guard KiB host10841524/10757416/10850928 WSL9167352/9166156/9166076 pswpout63422 all; post11209652/9168072 same swap. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. No mutation, payment, personal browser, or publication.

@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "before",
+    "passed": 556,
+    "failed": 3,
+    "blocked": 0,
+    "not_selected": 91,
+    "wall_pytest_seconds": 2.65,
+    "failure_ids": [
+      "tests.framework.test_guest_cart_scope_offline::test_ordinary_live_collection_skips_cart_without_explicit_gate",
+      "tests.framework.test_negative_auth_scope_offline::test_ordinary_live_collection_marks_negative_node_skipped_without_opt_in",
+      "tests.framework.test_owned_ui_lifecycle_offline::test_final_ui_and_api_mutation_scopes_both_retired"
+    ],
+    "raw_junit_sha256": "6417c2bfe8d83b4e870ed3e7c6d50a6b8f182de9c783e4adda5460e822f7efcd",
+    "raw_console_sha256": "cb01c9aca82e4830ca5585fa8442487246c7d31e91acbd764a1aa1b4481595a3",
+    "sanitization": "Copied exact case identifiers, times and verdicts from local JUnit; omitted absolute paths and raw tracebacks, included observed cause description. Raw reports not included in shareable snapshot."
+  },
+  {
+    "stage": "intermediate",
+    "passed": 559,
+    "failed": 0,
+    "blocked": 0,
+    "not_selected": 91,
+    "wall_pytest_seconds": 2.68,
+    "failure_ids": [],
+    "raw_junit_sha256": "aac86b486fd12e53f898c48d05f71ee3a20684aab7f4d84988c45c21fed39a86",
+    "raw_console_sha256": "d5ebcd28da30b549a300d53817337420d3f06dc46b033ad9849dbdfe88af09d9",
+    "sanitization": "Copied exact case identifiers, times and verdicts from local JUnit; omitted absolute paths and raw tracebacks, included observed cause description. Raw reports not included in shareable snapshot."
+  },
+  {
+    "stage": "final",
+    "passed": 559,
+    "failed": 0,
+    "blocked": 0,
+    "not_selected": 91,
+    "wall_pytest_seconds": 2.89,
+    "failure_ids": [],
+    "raw_junit_sha256": "4f28f614a88f350112c8dd248032ac55952cdfd46c56d218214530c3efb1cfae",
+    "raw_console_sha256": "144a01fda1a97bfdc89988d453005c66b82a3f002cc713b2bdd94efb67f3c046",
+    "sanitization": "Copied exact case identifiers, times and verdicts from local JUnit; omitted absolute paths and raw tracebacks, included observed cause description. Raw reports not included in shareable snapshot."
+  }
+]

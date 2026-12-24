@@ -1,0 +1,7 @@
+PASS opt-in-denied-before-create
+PASS atomic-dir-file-owner-DACL-readback
+PASS retirement-mismatch-retained
+PASS verified-handle-retired
+PASS default-DACL-directory-rejected-no-write
+PASS default-DACL-file-read-rejected
+WINDOWS_NATIVE_ACL_LOCAL_PROOF_6_OF_6; NO_NETWORK

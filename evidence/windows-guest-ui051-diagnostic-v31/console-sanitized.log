@@ -1,0 +1,20 @@
+GLOBAL external inventory copies=26 temps=29 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 26 known copies, 29 temporary parents, zero recovery/profile entries
+PRE guard hostKiB=11137460 wslKiB=9159192 pswpout=63422
+PRE guard hostKiB=11137400 wslKiB=9158168 pswpout=63422
+PRE guard hostKiB=11133028 wslKiB=9158176 pswpout=63422
+DISPATCH only requested second-product diagnostic no regrade
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 26 known copies, 29 temporary parents, zero recovery/profile entries
+UI051_DIAGNOSTIC_OUTCOME: Original UI051 second tuple mismatch reproduced; historic test verdict unchanged; no automatic retry
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+UI051_SECOND_PRODUCT_DIAGNOSTIC {"product_id": 2, "detail_route": "/product_details/2", "cart_route": "/view_cart", "expected_name": "Men  Tshirt", "observed_name": "Men Tshirt", "expected_unit_price": 400, "expected_unit_price_text": "Rs. 400", "observed_unit_price": 400, "observed_unit_price_text": "Rs. 400", "expected_quantity": 2, "observed_quantity": 2, "observed_quantity_text": "2", "expected_total": 800, "observed_total": 800, "observed_total_text": "Rs. 800", "name_equal": false, "unit_price_equal": true, "quantity_equal": true, "total_equal": true, "observed_total_matches_observed_unit_times_qty": true}
+UI051_PUBLIC_NAME_STRUCTURE {"detail": {"available": true, "direct_text_node_count": 0, "visible_anchor_count": 2, "visible_child_count": 2, "visible_child_tags": ["A", "A"], "visible_anchors": [{"displayed_text": "Men", "exact_product_link": true}, {"displayed_text": "Tshirt", "exact_product_link": true}]}, "cart": {"available": true, "direct_text_node_count": 0, "visible_anchor_count": 1, "visible_child_count": 1, "visible_child_tags": ["A"], "visible_anchors": [{"displayed_text": "Men Tshirt", "exact_product_link": true}]}}
+UI051_FIRST_PRODUCT_CONTROL {"product_id": 1, "detail_route": "/product_details/1", "cart_route": "/view_cart", "expected_name": "Blue Top", "observed_name": "Blue Top", "expected_unit_price": 500, "expected_unit_price_text": "Rs. 500", "observed_unit_price": 500, "observed_unit_price_text": "Rs. 500", "expected_quantity": 1, "observed_quantity": 1, "observed_quantity_text": "1", "expected_total": 500, "observed_total": 500, "observed_total_text": "Rs. 500", "name_equal": true, "unit_price_equal": true, "quantity_equal": true, "total_equal": true, "observed_total_matches_observed_unit_times_qty": true}
+QA_GUEST_CART: own cart lines retired and empty state verified
+UI051_DIAGNOSTIC: normal quit returned; dedicated temporary profile removed
+RUN exit=1 elapsed_seconds=29.0712838
+POST guard hostKiB=11072468 wslKiB=9159508 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

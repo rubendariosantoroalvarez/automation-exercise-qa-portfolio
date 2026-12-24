@@ -1,0 +1,17 @@
+{
+  "fecha_utc": "2026-12-23",
+  "suite": "manual",
+  "diseñados": 86,
+  "objetivos_intentados_observación_guiada": 45,
+  "ejecutados_observación_guiada": 43,
+  "aprobados": 43,
+  "fallidos": 0,
+  "bloqueados": 2,
+  "no_ejecutados": 41,
+  "defectos_confirmados": 0,
+  "cobertura_ejecucion_pct": 50.0,
+  "cobertura_intentos_pct": 52.33,
+  "aprobacion_sobre_ejecutados_pct": 100.0,
+  "aprobacion_sobre_intentados_pct": 95.56,
+  "nota": "Cinco recorridos guiados con navegador real. V1 diez aprobados; V2 cinco aprobados/un bloqueado; V3 catorce aprobados/un bloqueado; V4 trece aprobados; V5 un aprobado de alcance de interfaz M-075 sin verificación de backend. No ejecución humana manual ni validación total."
+}

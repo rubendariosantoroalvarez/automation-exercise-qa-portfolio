@@ -1,0 +1,15 @@
+# Consentimiento acotado de prueba QA — V5
+
+**No se activa por defecto ni en CI**. La autorización del alcance de prueba se limita a una decisión explícita previamente autorizada para el sitio de práctica, en un perfil temporal de QA recién creado, no cuenta ni navegador personal. La acción visible puede consentir publicidad según lo que describe el aviso; no equivale a un rechazo ni cambia otra sesión. No publicar datos de perfil, preferencias, cookies, almacenamiento, capturas crudas ni identificadores.
+
+El primer candidato sólo admite exactamente UI-001, sin escrituras. La fixture genera ruta nueva con prefijo específico, verifica que esté vacía, configura Chrome con user-data-dir, verifica que la capacidad Chrome confirme esa misma identidad local y que la página inicial esté en blanco. La primera navegación del test va al sitio de práctica y no hay lectura ni manipulación de cookies/storage para otorgar consentimiento.
+
+El guard requiere origen HTTPS exacto automationexercise.com, ruta raíz, sin userinfo, query, fragmento ni otro puerto; raíz CMP visible, controles únicos exactos asociados a etiquetas aria «Consentir» y «Gestionar opciones», sin panel de preferencias/confirmación visible. Tras la espera de ritmo vuelve a comprobar origen, perfil y control. Sólo habilita un click Selenium normal al botón «Consentir». Marca intento antes de click, espera que desaparezca el prompt visible sin ocultarlo, y bloquea cualquier segundo intento o estado ambiguo. Si la condición no aparece, no se hace ninguna acción de consentimiento. Cierre normal primero, retiro de perfil temporal luego; si limpieza no puede comprobarse, conservar bloqueo/evidencia privada.
+
+Comando único para un operador que autorizó específicamente este alcance:
+
+    python -m pytest tests/ui/test_navigation.py::test_ui_001_home_heading --live --allow-qa-consent --max-live-cases=1 --strict-browser -q -s --tb=short -p no:cacheprovider --junitxml=reports/ui-consent-v5.xml
+
+No usar `--allow-write`. No extender a otras rutas/acciones ni usar un perfil personal. Si requiere una nueva tanda, revisar primero el resultado de esta prueba; no borrar y reconsentir repetidamente ni sustituir consentimiento por bloqueo del proveedor.
+
+Evidencia local: [18 nuevas comprobaciones de política](../evidence/v5-consent-policy-local.txt), [regresión CMP 8/8](../evidence/v5-cmp-regression-local.txt), [regresión focal latch 3/3](../evidence/v5-consent-latch-regression.txt), [cinco guardas CLI](../evidence/v5-consent-cli-guards.txt), [colección exacta UI-001](../evidence/v5-consent-collection.txt). Son dobles y controles CLI, no ejecución funcional ni permiso por inferencia. V1/V2/V3 históricos se conservan. Prueba nativa V5: [1 skip antes de sitio](../evidence/windows-ui-consent-v5/README.md); Chrome no empezó en estado exacto en blanco, URL exacta no registrada. Sin consentimiento ni navegación del sitio, cierre normal y perfil temporal eliminado. V6 corrige únicamente el arranque local conocido: [diseño V6](ui-profile-normalization-v6.md).

@@ -1,0 +1,11 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+sQA_PROFILE: normal quit returned; dedicated temporary profile removed
+sssss
+- generated xml file: QA_ROOT\portfolio-v15-negative\automation-exercise-qa-portfolio\reports\ui-negative-auth-v13.xml -
+=========================== short test summary info ===========================
+SKIPPED [1] ..\..\venv\Lib\site-packages\pluggy\_execution.py:64: NEGATIVE_AUTH_BLOCKED: expected anonymous forms not present
+SKIPPED [3] tests\ui\test_auth_validation.py:22: NEGATIVE_AUTH_BLOCKED: previous case held; no further profile or site action
+SKIPPED [2] tests\ui\test_auth_validation.py:34: NEGATIVE_AUTH_BLOCKED: previous case held; no further profile or site action
+6 skipped in 22.99s

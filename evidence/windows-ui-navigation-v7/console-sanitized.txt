@@ -1,0 +1,7 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+......QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-v7-navigation\automation-exercise-qa-portfolio\reports\ui-nav-v7.xml -
+6 passed, 2 deselected in 54.82s

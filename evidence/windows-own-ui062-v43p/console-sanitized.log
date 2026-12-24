@@ -1,0 +1,32 @@
+GLOBAL external inventory copies=33 temps=34 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 33 known copies, 34 temporary parents, zero recovery/profile entries
+tests/ui/test_owned_account_checkout.py::test_ui_062_wrong_password_known_account
+
+- generated xml file: QA_ROOT\portfolio-own-v43p\automation-exercise-qa-portfolio\reports\ui062-v43.xml -
+1 test collected in 0.04s
+PRE guard hostKiB=11177540 wslKiB=9154768 pswpout=63422
+PRE guard hostKiB=11174024 wslKiB=9153556 pswpout=63422
+PRE guard hostKiB=11172892 wslKiB=9152624 pswpout=63422
+DISPATCH only exact UI062 corrected wrong-password synthetic account, process-scoped recovery ACL opt-in, no purchases
+POST ACL optin_enabled=False
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 33 known copies, 34 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+OWN_UI_PREFLIGHT: wait positive anonymous root before private record
+OWN_UI_PREFLIGHT: positive anonymous root confirmed before private record
+{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 201, "elapsed_ms": 258, "sequence": 1}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 211, "sequence": 2}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 215, "sequence": 3}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 220, "sequence": 4}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 223, "sequence": 5}
+{"method": "DELETE", "endpoint": "/api/deleteAccount", "http": 200, "responseCode": 200, "elapsed_ms": 223, "sequence": 6}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 196, "sequence": 7}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 404, "elapsed_ms": 365, "sequence": 8}
+QA_OWN_UI: own login404 and detail404 confirmed; private record retired
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-own-v43p\automation-exercise-qa-portfolio\reports\ui062-v43.xml -
+1 passed in 27.66s
+RUN exit=0 elapsed_seconds=29.1907042
+POST guard hostKiB=11367040 wslKiB=9154600 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0 private_record_count=0

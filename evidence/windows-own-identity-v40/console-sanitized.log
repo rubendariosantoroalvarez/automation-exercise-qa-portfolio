@@ -1,0 +1,81 @@
+GLOBAL external inventory copies=32 temps=33 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 32 known copies, 33 temporary parents, zero recovery/profile entries
+tests/ui/test_owned_account_checkout.py::test_ui_060_valid_login
+tests/ui/test_owned_account_checkout.py::test_ui_061_logout
+tests/ui/test_owned_account_checkout.py::test_ui_062_wrong_password_known_account
+tests/ui/test_owned_account_checkout.py::test_ui_063_duplicate_signup_own_email
+
+- generated xml file: QA_ROOT\portfolio-own-v39\automation-exercise-qa-portfolio\reports\ui-own_identity-v37.xml -
+4 tests collected in 0.05s
+PRE guard hostKiB=10832600 wslKiB=9155528 pswpout=63422
+PRE guard hostKiB=11118232 wslKiB=9155996 pswpout=63422
+PRE guard hostKiB=11311256 wslKiB=9153464 pswpout=63422
+DISPATCH only exact UI060–063 synthetic accounts, process-scoped recovery ACL opt-in, no purchases
+POST ACL optin_enabled=False
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 32 known copies, 33 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 201, "elapsed_ms": 3695, "sequence": 1}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 228, "sequence": 2}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 209, "sequence": 3}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 592, "sequence": 4}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 272, "sequence": 5}
+{"method": "DELETE", "endpoint": "/api/deleteAccount", "http": 200, "responseCode": 200, "elapsed_ms": 412, "sequence": 6}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 480, "sequence": 7}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 404, "elapsed_ms": 204, "sequence": 8}
+QA_OWN_UI: own login404 and detail404 confirmed; private record retired
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 32 known copies, 33 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 201, "elapsed_ms": 9848, "sequence": 1}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 208, "sequence": 2}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 314, "sequence": 3}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 772, "sequence": 4}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 228, "sequence": 5}
+{"method": "DELETE", "endpoint": "/api/deleteAccount", "http": 200, "responseCode": 200, "elapsed_ms": 288, "sequence": 6}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 265, "sequence": 7}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 404, "elapsed_ms": 228, "sequence": 8}
+QA_OWN_UI: own login404 and detail404 confirmed; private record retired
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 32 known copies, 33 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+EE
+=================================== ERRORS ====================================
+_________ ERROR at setup of test_ui_062_wrong_password_known_account __________
+tests\ui\conftest.py:144: in driver
+    owner.prepare(Page(browser))
+support\owned_ui.py:496: in prepare
+    self.assert_anonymous_ui(page)
+support\owned_ui.py:251: in assert_anonymous_ui
+    self.stop("positive anonymous header not confirmed")
+support\owned_ui.py:83: in stop
+    raise OwnedUIBlocked("OWN_UI_BLOCKED: "+message)
+E   support.owned_ui.OwnedUIBlocked: OWN_UI_BLOCKED: positive anonymous header not confirmed
+
+During handling of the above exception, another exception occurred:
+tests\ui\conftest.py:147: in driver
+    owner.finish(Page(browser),Cart(browser),Auth(browser))
+support\owned_ui.py:517: in finish
+    self._healthy(driver)
+support\owned_ui.py:193: in _healthy
+    self.stop("unverified availability/origin/consent; keep private recovery")
+support\owned_ui.py:83: in stop
+    raise OwnedUIBlocked("OWN_UI_BLOCKED: "+message)
+E   support.owned_ui.OwnedUIBlocked: OWN_UI_BLOCKED: unverified availability/origin/consent; keep private recovery
+---------------------------------- Evidence -----------------------------------
+Stateful screenshot withheld; no DOM changes before cleanup
+________ ERROR at teardown of test_ui_062_wrong_password_known_account ________
+OWN_UI_BLOCKED: private recovery unconfirmed; dedicated QA profile retained locally
+---------------------------------- Evidence -----------------------------------
+Stateful screenshot withheld; no DOM changes before cleanup
+- generated xml file: QA_ROOT\portfolio-own-v39\automation-exercise-qa-portfolio\reports\ui-own_identity-v37.xml -
+=========================== short test summary info ===========================
+ERROR tests/ui/test_owned_account_checkout.py::test_ui_062_wrong_password_known_account
+ERROR tests/ui/test_owned_account_checkout.py::test_ui_062_wrong_password_known_account
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 2 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+2 passed, 2 errors in 76.63s (0:01:16)
+RUN exit=1 elapsed_seconds=78.2497638
+POST guard hostKiB=11234652 wslKiB=9156624 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=1 private_record_count=1

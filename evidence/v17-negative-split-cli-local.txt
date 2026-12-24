@@ -1,0 +1,6 @@
+negative_login_probe exact 1 collected
+negative_login_validation exact 3 collected
+negative_signup_validation exact 2 collected
+wrong_scope rejected
+mixed_nodes rejected
+old_all_gate rejected

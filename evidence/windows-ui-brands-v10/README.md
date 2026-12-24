@@ -1,0 +1,5 @@
+# Windows Selenium V10 brands — 2026-12-23 UTC
+Independent V10 over exact verified V9C; delta SHA256 8c6ff5a9c491cc753d99da7f541bffbac8029fc39dfec53575dab1b7dff3371b,8626B,8 entries. Five source hashes verified, exact COMMANDS-V10.json brands argv, collection8 UI039–046 only. No prior approved or failed case repeated.
+Real 8 PASS, 0 fail/error/skip; exit0 pytest96.99s JUnit96.993s wall98.8457902s. Brand headings, populated catalog and first detail exact brand checked. Polo,H&M,Madame,Mast & Harbour,Babyhug,Allen Solly Junior,Kookie Kids,Biba.
+One normal explicit consent in isolated QA dedicated temporary shared read-only profile; verified local blank, normal quit then profile removed; zero related Chrome processes and dedicated profile directories.
+Guard KiB host10785472/10586920/10629560, WSL9167808/9164228/9166260 pswpout63422 all; post10750952/9167564 same swap. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. No storage/cookie exports, account/cart mutations, purchases, other tests or publication. Earlier UI019/025/034 failures retained.

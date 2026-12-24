@@ -1,0 +1,35 @@
+GLOBAL external inventory copies=34 temps=36 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 34 known copies, 36 temporary parents, zero recovery/profile entries
+tests/ui/test_owned_account_checkout.py::test_ui_064_checkout_address_and_order_summary
+
+- generated xml file: QA_ROOT\portfolio-own-v45\automation-exercise-qa-portfolio\reports\own_review_064-v45.xml -
+1 test collected in 0.04s
+PRE guard hostKiB=11049424 wslKiB=9154384 pswpout=63422
+PRE guard hostKiB=11043792 wslKiB=9153700 pswpout=63422
+PRE guard hostKiB=11062984 wslKiB=9153912 pswpout=63422
+DISPATCH only exact UI064 synthetic checkout review only no order or payment, process-scoped recovery ACL opt-in, no purchases
+POST ACL optin_enabled=False
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 34 known copies, 36 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+OWN_UI_PREFLIGHT: wait positive anonymous root before private record
+OWN_UI_PREFLIGHT: positive anonymous root confirmed before private record
+{"method": "POST", "endpoint": "/api/createAccount", "http": 200, "responseCode": 201, "elapsed_ms": 8656, "sequence": 1}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 232, "sequence": 2}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 247, "sequence": 3}
+QA_OWN_UI: native checkout unavailable before dispatch; only exact owned cleanup admitted
+s{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 200, "elapsed_ms": 456, "sequence": 4}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 200, "elapsed_ms": 469, "sequence": 5}
+{"method": "DELETE", "endpoint": "/api/deleteAccount", "http": 200, "responseCode": 200, "elapsed_ms": 610, "sequence": 6}
+{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 459, "sequence": 7}
+{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 404, "elapsed_ms": 433, "sequence": 8}
+QA_OWN_UI: own login404 and detail404 confirmed; private record retired
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-own-v45\automation-exercise-qa-portfolio\reports\own_review_064-v45.xml -
+=========================== short test summary info ===========================
+SKIPPED [1] ..\..\venv\Lib\site-packages\pluggy\_execution.py:64: OWN_UI_BLOCKED: exact native checkout destination not confirmed; no checkout dispatched
+1 skipped in 50.64s
+RUN exit=0 elapsed_seconds=52.0569599
+POST guard hostKiB=11019188 wslKiB=9153692 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0 private_record_count=0

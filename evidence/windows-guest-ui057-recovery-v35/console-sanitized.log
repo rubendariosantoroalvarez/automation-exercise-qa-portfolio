@@ -1,0 +1,17 @@
+PRE: exact sole canonical retained profile, owner current user, related Chrome/driver/Python processes zero, no proxy/opt-in, V35 source hash verified
+PRE guard hostKiB=11244268 wslKiB=9159484 pswpout=63422
+PRE guard hostKiB=11256644 wslKiB=9157404 pswpout=63422
+PRE guard hostKiB=11257104 wslKiB=9157516 pswpout=63422
+DISPATCH recovery exact retained UI057 profile only
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+GUEST_RECOVERY: cart rows observed exact-owned-product1-qty1
+GUEST_INVITATION_RECOVERY_METADATA {"cart_table_count": 1, "controls": [{"aria_disabled": false, "associated_do_action": true, "base_target": "empty", "closest_form": false, "disabled": false, "effective_path": "/view_cart", "has_form_attribute": false, "has_inline_handler": false, "href_category": "missing", "tag": "A", "target_modal": "", "toggle": "", "type": "", "visible": true, "window_target": "empty"}], "count": 1, "do_action_count": 1, "modal_count": 1}
+GUEST_RECOVERY: normal native owned removal returned
+GUEST_RECOVERY: positive anonymous empty cart confirmed
+GUEST_RECOVERY: normal quit returned; profile retained for independent retirement gate
+GUEST_RECOVERY_VERIFIED_EMPTY_AND_QUIT: retire only original exact profile after external process check
+RECOVERY exit=0 elapsed_seconds=9.5488844
+POST guard hostKiB=11250836 wslKiB=9158120 pswpout=63422
+POST related Chrome/driver/Python processes=0
+RETIRE exact original QA profile only after verified empty+quit/proc0
+FINAL retained directory count=0

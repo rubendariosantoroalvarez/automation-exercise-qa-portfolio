@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="74.161" timestamp="2026-12-23T21:28:15.377857-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_cart" name="test_ui_052_repeated_add_accumulates_quantity" time="25.262" /><testcase classname="tests.ui.test_cart" name="test_ui_054_remove_one_preserves_other" time="27.706" /><testcase classname="tests.ui.test_cart" name="test_ui_056_cart_continues_shopping" time="21.138" /></testsuite></testsuites>

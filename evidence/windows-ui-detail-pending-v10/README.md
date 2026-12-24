@@ -1,0 +1,5 @@
+# Windows Selenium V10 detail_pending_020_021 — 2026-12-23 UTC
+V10 delta SHA256 8c6ff5a9c491cc753d99da7f541bffbac8029fc39dfec53575dab1b7dff3371b, verified independent copy. Exact COMMANDS-V10.json detail_pending_020_021 argv, static collection2 only UI020/021. No prior approved or failed case repeated.
+1 PASS UI020,1 FAIL UI021; 0 skip/error, exit1 pytest39.24s JUnit39.240s wall41.0415074s. UI021 diagnostic path both /product_details/4, price1500 both, listing "Stylish DressWomen's Clothing" vs detail "Stylish  Dress", name_equal false price_equal true path_equal true. Exact oracle retained; contextual rendered-label discrepancy, underlying cause not confirmed. No retry.
+One authorized normal UI consent in fresh dedicated read-only QA profile, verified blank, normal quit/profile removed, zero remaining related Chrome processes and dedicated profile directories.
+Guard KiB host11204240/11045140/11209852 WSL9167212/9166736/9165744 pswpout63422 all; post11173528/9167708 same swap. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. No mutation, payment, personal browser, or publication.

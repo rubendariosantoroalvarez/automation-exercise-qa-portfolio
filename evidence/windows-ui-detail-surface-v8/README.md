@@ -1,0 +1,4 @@
+# Windows Selenium V8 detail_surface live batch — 2026-12-23 UTC
+V8 independently verified delta SHA256 4767ca604fd4c1dea0c12f80b18e5f21561083ad0efdda7898fb5d710932be01. Exact COMMANDS-V8.json detail_surface, static collect 2 only UI022 quantity control default/type and UI023 review form surface. No review submitted. No prior approved tests repeated, V8 A prior fail retained.
+Actual 2 PASS,0 fail/error/skip, exit0, pytest22.97s JUnit22.969s wall24.7042607s. One authorized consent normal UI action in fresh dedicated shared QA profile, one marker, verified local blank, normal quit and profile removed; zero remaining related processes and dedicated profile directories.
+Guard KiB host11151600/11144136/11174460 WSL9168600/9167872/9168200 pswpout63422 all; post11114624/9168324 same swap. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. No credentials, account/cart mutations, payment, other site actions or publication.

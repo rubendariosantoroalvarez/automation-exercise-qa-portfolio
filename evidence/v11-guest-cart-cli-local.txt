@@ -1,0 +1,10 @@
+PASS guest_quantities 4 exact nodes, no tests executed
+PASS guest_item_operations 4 exact nodes, no tests executed
+PASS guest_persistence_invitation 4 exact nodes, no tests executed
+PASS no-consent exit4; collection-only
+PASS no-failfast exit4; collection-only
+PASS missing exit4; collection-only
+PASS write exit4; collection-only
+PASS other-group exit4; collection-only
+PASS mixed-negative exit4; collection-only
+PASS wrong-budget exit4; collection-only

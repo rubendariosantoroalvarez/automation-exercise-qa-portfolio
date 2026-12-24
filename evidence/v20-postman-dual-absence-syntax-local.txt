@@ -1,0 +1,1 @@
+58/58 JS scripts parsed; 28 requests/25 designed cases; no Postman runtime or network.

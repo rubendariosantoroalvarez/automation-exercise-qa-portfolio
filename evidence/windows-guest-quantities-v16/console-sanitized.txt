@@ -1,0 +1,27 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+QA_GUEST_CART: anonymous empty cart verified before case
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+QA_GUEST_CART: anonymous empty cart verified before case
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+QA_GUEST_CART: anonymous empty cart verified before case
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+QA_GUEST_CART: anonymous empty cart verified before case
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-guest-v16\automation-exercise-qa-portfolio\reports\ui-guest_quantities-v15.xml -
+4 passed in 130.92s (0:02:10)

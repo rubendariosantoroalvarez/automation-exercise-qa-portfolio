@@ -1,0 +1,5 @@
+# Recovery UI051 V20 — 23/12/2026 sesión local UTC−03 (24/12 UTC para el ensayo nocturno)
+
+Exact original retained QA profile from V18, no new profile or consent, no added product, no new test verdict. Source V19 recovery and V20 native-removal correction independently reviewed. Initial dispatch interrupted before full required guard; reconciliation showed no browser/site action, original profile retained. First log preserved. Second authorized full-guard run: actual exact owned ID1 qty1, one normal native removal returned; positive anonymous empty cart, normal quit. Exit0, elapsed10.6157709 seconds. Independent post-process check Chrome/driver/Python0, retired only original profile, count0. Scope UI051 cleanup only, no payment or account. Original UI051 BLOCKED/teardown remains, not a PASS. All remaining stateful execution requires fresh global metadata clearance.
+
+Sanitized original receipt ZIP 982B SHA256 8dfd980d896efb431cceccd36587894cd99f3f06d9537c3c4ec273be85e29b23; two original logs in this folder, no account, profile contents, raw path or cookies.

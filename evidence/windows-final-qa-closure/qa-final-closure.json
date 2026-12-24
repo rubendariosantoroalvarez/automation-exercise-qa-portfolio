@@ -1,0 +1,50 @@
+{
+  "checked_utc": "2026-12-24T01:18:03.2496933Z",
+  "scope": "Bounded canonical dedicated QA root only; direct project marker or known nested portfolio; all temp-only parents; no profile or record contents read; no new API/site/browser traffic",
+  "root_reparse_unknown": 0,
+  "known_project_copies": 34,
+  "known_temp_parents": 36,
+  "private_recovery_entries": 0,
+  "retained_qa_profiles": 0,
+  "matching_qa_chrome_driver_python_processes": 0,
+  "windows_acl_optin_enabled": {
+    "user": false,
+    "process": false,
+    "machine": false
+  },
+  "resource_samples": [
+    {
+      "utc": "2026-12-24T01:17:52.6564030Z",
+      "host_free_kib": 11040484,
+      "wsl_available_kib": 9153700,
+      "pswpout": 63422
+    },
+    {
+      "utc": "2026-12-24T01:17:57.9079937Z",
+      "host_free_kib": 11107856,
+      "wsl_available_kib": 9153092,
+      "pswpout": 63422
+    },
+    {
+      "utc": "2026-12-24T01:18:03.1415802Z",
+      "host_free_kib": 11105332,
+      "wsl_available_kib": 9153360,
+      "pswpout": 63422
+    }
+  ],
+  "resource_guard": "host > 6144 MiB and WSL > 4096 MiB, stable pswpout; read-only WSL query",
+  "pending_remote_effects_basis": "Verified prior actual run evidence, not a new remote request: completed own API fixture and UI060/061/062/063/064 deleted own account with login404/detail404; UI059 first stage no account creation with dual404; initial UI062 pre-effect record retired locally after proof; UI051 and UI057 retained own guest cart recovered exact and empty/anon; all completed cart cases cleaned; no checkout/order/payment.",
+  "selenium_latest": {
+    "passed": 57,
+    "not_run": 3,
+    "failed": 4,
+    "total": 66,
+    "blocked": 2
+  },
+  "not_run": {
+    "UI066": "Native hidden registration form_type exact value not verified; no account creation by UI",
+    "UI058": "Native guest invitation control binding not verified; no repeated action",
+    "UI065": "Same checkout native destination unverified as UI064; no order/payment"
+  },
+  "publication": "Not performed; user approval required"
+}

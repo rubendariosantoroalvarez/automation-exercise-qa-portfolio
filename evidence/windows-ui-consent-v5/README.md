@@ -1,0 +1,6 @@
+# Windows Selenium V5 smoke — 2026-12-23 UTC
+Base checkpoint V4 SHA256 ded5e283963f9978ea9c3d4680a6f4e1e4989f59781dc088c9e4937ba84b6a7f, 246907 bytes,185 entries. V5 exact delta SHA256 7872f65620adf687741b6feac288ebc9d7741d72d86daf39127d6a7276d1c2dc,8565 bytes,6 entries. Verified safe paths, all four manifest hashes, overlay independent V5 copy.
+One case tests/ui/test_navigation.py::test_ui_001_home_heading --live --allow-qa-consent --max-live-cases=1 --strict-browser -q -s --tb=short -p no:cacheprovider --assert=plain --junitxml=reports/ui-consent-v5.xml. Python3.13.17 Selenium4.35.0 Chrome159.0.8154.113 ChromeDriver159.0.8154.112. Fresh dedicated profile under QA-only process TEMP/TMP.
+Result 1 SKIP/BLOCKED, no pass/fail/error. Exact reason CONSENT_BLOCKED: dedicated profile not initially blank; no site navigation. Explicit profile check failed before site request; no consent clicked. Exact startup URL unrecorded, not inferred. Exit0 solely skip, pytest3.88s JUnit3.882s wall5.5340298s.
+Normal quit returned, dedicated temporary profile removed by own fixture, 0 remaining dedicated profiles and 0 remaining profile-cmdline processes. No personal session or profile touched.
+Guard KiB host8687900/8681408/8668320, WSL9172108/9170696/9171184, pswpout63422 all; post8645856/9171192 same swap. No retry, write, purchase, or publication.

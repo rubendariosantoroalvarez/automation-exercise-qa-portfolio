@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="22.892" timestamp="2026-12-23T20:53:10.596492-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_auth_validation" name="test_ui_010_invalid_credentials" time="22.852" /></testsuite></testsuites>

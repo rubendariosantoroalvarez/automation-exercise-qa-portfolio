@@ -1,0 +1,10 @@
+regression_navigation exact collected8 without site
+regression_forms_catalog exact collected8 without site
+regression_review_search_a exact collected8 without site
+regression_search_categories exact collected8 without site
+regression_brands exact collected8 without site
+rejected missing/mismatched authorization or retired live mutation
+rejected missing/mismatched authorization or retired live mutation
+rejected missing/mismatched authorization or retired live mutation
+rejected missing/mismatched authorization or retired live mutation
+rejected missing/mismatched authorization or retired live mutation

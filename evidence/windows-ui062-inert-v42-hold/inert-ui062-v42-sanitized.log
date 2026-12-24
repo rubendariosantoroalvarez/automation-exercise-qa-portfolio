@@ -1,0 +1,7 @@
+PRE: exact sole canonical owner-current record and profile, nonreparse, matching QA processes zero, proof/source verified, externally attested no effect attempted
+DISPATCH local inert ACL read/retire exact record only, no site/API/browser
+INERT_UI062_HOLD: local retirement not confirmed; preserve original profile and any remaining record
+RECOVERY exit=1 elapsed_seconds=0.1855225 ACL_optin_enabled=False
+POST local record_count=1 matching_QA_processes=0
+HOLD retain profile and any remaining record; no further traffic
+FINAL retained directory count=1 record_count=1 matching_QA_processes=0

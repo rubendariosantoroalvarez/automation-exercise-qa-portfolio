@@ -1,0 +1,4 @@
+detail_pending_020_021 2 exact nodes, no execution
+search_queries 8 exact nodes, no execution
+categories_pending 4 exact nodes, no execution
+brands 8 exact nodes, no execution

@@ -1,0 +1,39 @@
+{"method": "POST", "endpoint": "/api/productsList", "http": 200, "responseCode": 405, "elapsed_ms": 1844, "sequence": 1}
+.{"method": "GET", "endpoint": "/api/brandsList", "http": 200, "responseCode": 200, "elapsed_ms": 1457, "sequence": 2}
+.{"method": "PUT", "endpoint": "/api/brandsList", "http": 200, "responseCode": 405, "elapsed_ms": 858, "sequence": 3}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 738, "sequence": 4}
+F{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 499, "sequence": 5}
+F{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 492, "sequence": 6}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 400, "elapsed_ms": 648, "sequence": 7}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 508, "sequence": 8}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 680, "sequence": 9}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 400, "elapsed_ms": 534, "sequence": 10}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 400, "elapsed_ms": 452, "sequence": 11}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 400, "elapsed_ms": 460, "sequence": 12}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 532, "sequence": 13}
+.{"method": "DELETE", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 405, "elapsed_ms": 500, "sequence": 14}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 568, "sequence": 15}
+.{"method": "POST", "endpoint": "/api/verifyLogin", "http": 200, "responseCode": 404, "elapsed_ms": 658, "sequence": 16}
+.{"method": "GET", "endpoint": "/api/getUserDetailByEmail", "http": 200, "responseCode": 404, "elapsed_ms": 451, "sequence": 17}
+.
+================================== FAILURES ===================================
+__________________ test_documented_search_terms[API-005-top] __________________
+tests\api\test_public_contract.py:38: in test_documented_search_terms
+    assert all(term.casefold() in p["name"].casefold() for p in rows)
+E   assert False
+E    +  where False = all(<generator object test_documented_search_terms.<locals>.<genexpr> at ADDR_REDACTED>)
+________________ test_documented_search_terms[API-006-tshirt] _________________
+tests\api\test_public_contract.py:38: in test_documented_search_terms
+    assert all(term.casefold() in p["name"].casefold() for p in rows)
+E   assert False
+E    +  where False = all(<generator object test_documented_search_terms.<locals>.<genexpr> at ADDR_REDACTED>)
+- generated xml file: QA_ROOT\private-api-public-remaining-v1\result.xml -
+- Generated html report: file:///QA_ROOT/private-api-public-remaining-v1/result.html -
+=========================== short test summary info ===========================
+FAILED tests/api/test_public_contract.py::test_documented_search_terms[API-005-top]
+FAILED tests/api/test_public_contract.py::test_documented_search_terms[API-006-tshirt]
+2 failed, 15 passed, 1 deselected in 32.53s
+API_EXIT=1 ELAPSED_S=34.46
+POST_HOST_KIB=8472040 POST_WSL_KIB=8250188 POST_pswpout=54328
+JUNIT tests=17 failures=2 errors=0 skipped=0 time=32.540
+

@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="1" tests="2" time="19.402" timestamp="2026-12-23T21:34:54.585452-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_cart" name="test_ui_057_guest_checkout_requires_auth" time="19.331"><skipped type="pytest.skip" message="GUEST_CART_BLOCKED: guest invitation control not positively associated with known modal">QA_ROOT\venv\Lib\site-packages\pluggy\_execution.py:64: GUEST_CART_BLOCKED: guest invitation control not positively associated with known modal</skipped><error message="failed on teardown with &quot;BaseExceptionGroup: errors while tearing down &lt;Function test_ui_057_guest_checkout_requires_auth&gt; (2 sub-exceptions)&quot;">+ Exception Group Traceback (most recent call last):
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 344, in from_call
+  |     result: TResult | None = func()
+  |                              ~~~~^^
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 246, in &lt;lambda&gt;
+  |     lambda: runtest_hook(item=item, **kwds), when=when, reraise=reraise
+  |             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_caller.py", line 197, in __call__
+  |     return self._hookexec(
+  |            ~~~~~~~~~~~~~~^
+  |         self.name, self._hookimpls.copy(), call_kwargs, firstresult
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |     )
+  |     ^
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_manager.py", line 183, in _hookexec
+  |     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  |            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_execution.py", line 195, in _multicall
+  |     raise exception
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+  |     teardown.throw(exception)
+  |     ~~~~~~~~~~~~~~^^^^^^^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\logging.py", line 858, in pytest_runtest_teardown
+  |     yield
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_execution.py", line 167, in _multicall
+  |     teardown.throw(exception)
+  |     ~~~~~~~~~~~~~~^^^^^^^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\capture.py", line 905, in pytest_runtest_teardown
+  |     return (yield)
+  |             ^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\pluggy\_execution.py", line 147, in _multicall
+  |     res = hook_impl.function(*args)
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 193, in pytest_runtest_teardown
+  |     item.session._setupstate.teardown_exact(nextitem)
+  |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 557, in teardown_exact
+  |     raise exceptions[0]
+  | BaseExceptionGroup: errors while tearing down &lt;Function test_ui_057_guest_checkout_requires_auth&gt; (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 546, in teardown_exact
+    |     fin()
+    |     ~~~^^
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 1069, in finish
+    |     raise exceptions[0]
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 1058, in finish
+    |     fin()
+    |     ~~~^^
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 939, in _teardown_yield_fixture
+    |     next(it)
+    |     ~~~~^^^^
+    |   File "QA_ROOT\portfolio-guest-v30\automation-exercise-qa-portfolio\tests\ui\conftest.py", line 95, in browser_session
+    |     pytest.fail("GUEST_CART_BLOCKED: own cart cleanup unconfirmed; dedicated QA profile retained locally",pytrace=False)
+    |     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\outcomes.py", line 177, in fail
+    |     raise Failed(msg=reason, pytrace=pytrace)
+    | Failed: GUEST_CART_BLOCKED: own cart cleanup unconfirmed; dedicated QA profile retained locally
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\runner.py", line 546, in teardown_exact
+    |     fin()
+    |     ~~~^^
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 1069, in finish
+    |     raise exceptions[0]
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 1058, in finish
+    |     fin()
+    |     ~~~^^
+    |   File "QA_ROOT\venv\Lib\site-packages\_pytest\fixtures.py", line 939, in _teardown_yield_fixture
+    |     next(it)
+    |     ~~~~^^^^
+    |   File "QA_ROOT\portfolio-guest-v30\automation-exercise-qa-portfolio\tests\ui\conftest.py", line 136, in driver
+    |     guest.finish(cart)
+    |     ~~~~~~~~~~~~^^^^^^
+    |   File "QA_ROOT\portfolio-guest-v30\automation-exercise-qa-portfolio\support\guest_cart.py", line 400, in finish
+    |     self.stop("cleanup withheld because state/origin/availability uncertain")
+    |     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "QA_ROOT\portfolio-guest-v30\automation-exercise-qa-portfolio\support\guest_cart.py", line 92, in stop
+    |     raise GuestCartBlocked("GUEST_CART_BLOCKED: "+message)
+    | support.guest_cart.GuestCartBlocked: GUEST_CART_BLOCKED: cleanup withheld because state/origin/availability uncertain
+    +------------------------------------</error></testcase></testsuite></testsuites>

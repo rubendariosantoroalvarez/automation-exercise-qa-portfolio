@@ -1,0 +1,18 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+{"criterion": "exact_casefold_name_membership", "expected_name": "Sleeveless Dress", "result_count": 1, "exact_matches": 0, "observed": [{"path": "/product_details/3", "name": "Sleeveless DressWomen's Clothing"}]}
+FQA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+_____________ test_search_known_product[UI-026-sleeveless-dress] ______________
+tests\ui\test_search_filters.py:19: in test_search_known_product
+    enforce_search_exact(expected,catalog.listings())
+pages\catalog.py:80: in enforce_search_exact
+    raise AssertionError("Expected public product label absent by exact membership; see bounded diagnostic")
+E   AssertionError: Expected public product label absent by exact membership; see bounded diagnostic
+- generated xml file: QA_ROOT\portfolio-v10c-search-pending\automation-exercise-qa-portfolio\reports\ui-search_pending-v10c.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_search_filters.py::test_search_known_product[UI-026-sleeveless-dress]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 26.24s

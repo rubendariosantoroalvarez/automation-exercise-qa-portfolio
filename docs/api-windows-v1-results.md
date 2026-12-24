@@ -1,0 +1,11 @@
+# API pública — ejecución Windows V1
+
+**Fecha:** 23/12/2026 UTC. Base exacta: ZIP V1 SHA-256 125eb9e8cc2685afcb26bed4bbaffd2f4671e24b8d4088f8ad04ef0633c66259.
+
+18 solicitudes públicas únicas en dos ejecuciones seriales: API-001 (1/1 aprobada, 1,90 s de Pytest); las 17 restantes (15 aprobadas, 2 fallidas, 1 deseleccionada para no repetir API-001, 32,53 s). **16/18 aprobadas V1, 2/18 fallidas V1**. Los 18 códigos HTTP fueron 200. Códigos de negocio observados: 200, 400, 404 y 405 según cada escenario; no confundirlos con HTTP. Ver [matriz exacta](api-execution-matrix.csv), [console 001](../evidence/windows-v1/api-001-console.txt), [console 17](../evidence/windows-v1/api-remaining-console.txt) y [contexto/ruta de validación](../evidence/windows-v1/README.md).
+
+Los fallos API-005 (top) y API-006 (tshirt) ocurrieron después de validar respuesta 200, esquema y lista no vacía, al comprobar que **todos** los nombres incluían literalmente el término. API-007 (jean) aprobó esa regla en V1. La [documentación oficial API 5](https://automationexercise.com/api_list) indica una lista de productos buscados mediante search_product, con ejemplos top/tshirt/jean, sin especificar que cada nombre contenga literalmente la consulta ni qué campos intervienen. No se conservaron los cuerpos de respuesta y por ello no hay evidencia para determinar el motivo de la diferencia. No se confirma defecto del producto ni se cambia el resultado V1.
+
+V2 identifica esa regla como hipótesis lexical exploratoria y registra la cantidad de coincidencias/no coincidencias sin conservar cuerpos. El oráculo obligatorio comprueba código HTTP y de negocio, lista no vacía para los ejemplos documentados, esquema e IDs únicos. No se falsifica la evidencia previa ni se elimina la comprobación lexical: se registra separadamente. Los tres casos del oráculo modificado (005, 006 y 007) requieren nueva ejecución controlada V2 antes de atribuirles un resultado nuevo. Los otros quince casos conservan su evidencia V1; no se repiten sin motivo.
+
+Los siete casos con mutación de cuenta propia **no ejecutados**. En Windows requieren ACL privada verificada, aún no implementada. No se creó ni modificó cuenta alguna. La primera ejecución cloud con ReadTimeout se conserva en [api-results.md](api-results.md), sin atribuir caída general.

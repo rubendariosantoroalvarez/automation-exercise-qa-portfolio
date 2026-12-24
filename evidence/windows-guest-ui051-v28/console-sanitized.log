@@ -1,0 +1,35 @@
+GLOBAL external inventory copies=24 temps=27 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 24 known copies, 27 temporary parents, zero recovery/profile entries
+tests/ui/test_cart.py::test_ui_051_two_distinct_products
+
+- generated xml file: QA_ROOT\portfolio-guest-v27\automation-exercise-qa-portfolio\reports\ui-guest_modal_retest_051-v28.xml -
+1 test collected in 0.03s
+PRE guard hostKiB=11091596 wslKiB=9159928 pswpout=63422
+PRE guard hostKiB=11054708 wslKiB=9158704 pswpout=63422
+PRE guard hostKiB=11064896 wslKiB=9159372 pswpout=63422
+DISPATCH only corrected exact UI051
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 24 known copies, 27 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+FQA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+______________________ test_ui_051_two_distinct_products ______________________
+tests\ui\test_cart.py:39: in test_ui_051_two_distinct_products
+    assert (items[2].name,items[2].total) == (b["name"],2*b["price"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+---------------------------------- Evidence -----------------------------------
+Stateful screenshot withheld; no DOM changes before cleanup
+- generated xml file: QA_ROOT\portfolio-guest-v27\automation-exercise-qa-portfolio\reports\ui-guest_modal_retest_051-v28.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_cart.py::test_ui_051_two_distinct_products - AssertionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 31.11s
+RUN exit=1 elapsed_seconds=32.4657364
+POST guard hostKiB=11182368 wslKiB=9159244 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

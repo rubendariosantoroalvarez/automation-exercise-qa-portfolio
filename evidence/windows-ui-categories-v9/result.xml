@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="45.787" timestamp="2026-12-23T20:07:39.011664-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_search_filters" name="test_categories[UI-032-women-dress]" time="25.032" /><testcase classname="tests.ui.test_search_filters" name="test_categories[UI-033-women-tops]" time="8.283" /><testcase classname="tests.ui.test_search_filters" name="test_categories[UI-034-women-saree]" time="11.727"><failure message="AssertionError">tests\ui\test_search_filters.py:38: in test_categories
+    assert heading.casefold() in catalog.text(".features_items .title").casefold()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError</failure></testcase></testsuite></testsuites>

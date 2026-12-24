@@ -1,0 +1,10 @@
+tests/ui/test_navigation.py::test_ui_001_home_heading
+tests/ui/test_navigation.py::test_navigation_from_home[UI-002-products]
+tests/ui/test_navigation.py::test_navigation_from_home[UI-003-empty-cart]
+tests/ui/test_navigation.py::test_navigation_from_home[UI-004-login]
+tests/ui/test_navigation.py::test_navigation_from_home[UI-005-test-cases]
+tests/ui/test_navigation.py::test_navigation_from_home[UI-006-api-docs]
+tests/ui/test_navigation.py::test_navigation_from_home[UI-007-contact-form-read-only]
+tests/ui/test_navigation.py::test_ui_008_featured_product_matches_detail
+
+8 tests collected in 0.02s

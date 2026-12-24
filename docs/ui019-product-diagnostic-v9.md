@@ -1,0 +1,19 @@
+# UI-019: fallo V8 A y diagnóstico focal V9
+
+Grupo A real: 5 aprobados UI007/009/016/017/018, UI019 FAIL, UI020/021 no ejecutados por fail-fast. JUnit6 ejecutados, 0 skips/errores, exit1; 56,799s JUnit, 58,418s proceso. [Evidencia saneada original](../evidence/windows-ui-surface-catalog-v8/README.md). La aserción exacta V8 fue (detail.name, detail.price) == (listing.name, listing.price); no se registraron valores de lista. Captura privada anterior muestra ficha Men Tshirt, Rs.400, H&M e indicadores de publicidad/enlace en título/categoría; no confirma si la diferencia fue nombre, precio o representación. No se diagnostica defecto de producto ni se cambia el criterio por esa hipótesis.
+
+V9: para UI019 y pendientes 020/021, comprobar una sola tarjeta/enlace asociado a la ruta pública exacta de producto, valores visibles de esa misma tarjeta antes de click, enlace HTTPS exacto y ruta sin query/fragmento, click Selenium normal y llegada a la ruta esperada. Esperar realmente título visible no vacío y precio con dígitos en detalle. Comparación conserva nombre exacto de texto visible (strip anterior), precio numérico y ruta; no normaliza contenido ni quita publicidad. En discrepancia, capturar únicamente ruta pública de producto, nombres seleccionados acotados/saneados y precios numéricos, banderas separadas de nombre/precio/ruta y etapa. Sin payload, PII, DOM crudo, cookies o captura pública. Si la asociación no es única o falla la visibilidad/disponibilidad, no click/reintento. Los tests previos aprobados no se repiten ni se alteran para acumular aprobaciones.
+
+[12 comprobaciones iniciales](../evidence/v9-catalog-diagnostic-policy-local.txt) de ruta pública y comparación + [4 de asociación/espera](../evidence/v9-catalog-diagnostic-association-local.txt) con dobles locales; 16 nuevas en total. [13 guardas de grupos](../evidence/v9-group-guard-local.txt) incluyen 12 regresiones afectadas y 1 nodo nuevo. [Colección única UI019](../evidence/v9-ui019-collection.txt). El oráculo UI019 V8 fallido sigue intacto; en el retest V9 se volvió a reproducir el fallo.
+
+Run único explícito tras decisión de retest; no usar grupo A completo ni repetir los 5 aprobados:
+
+    python -m pytest "tests/ui/test_catalog.py::test_detail_matches_listing_and_required_attributes[UI-019-second-product]" --live --allow-qa-consent --qa-consent-group detail_retest_019 --max-live-cases=1 --strict-browser -x -q -s --tb=short -p no:cacheprovider --assert=plain --junitxml=reports/ui019-v9.xml
+
+Sólo un retest de este cambio bajo guardas; UI020/021 permanecen pendientes y requieren etapa separada. No acepta una coincidencia más laxa para pasar, no fuerza click ni repite al fallar.
+
+## Resultado real del único retest V9
+
+1 FAIL, 0 pass/skip/error, JUnit 28,668s y proceso 30,398s, exit1. [Consola y contexto saneados](../evidence/windows-ui019-v9/README.md). Diagnóstico exacto: ruta lista/detalle /product_details/2 (igual), precio 400/400 (igual), etiqueta visible lista “Men  TshirtMen's T-Shirts” y detalle “Men  Tshirt” (distinta), name_equal=false. Se observó diferencia en texto renderizado; una inserción publicitaria es hipótesis a partir de captura previa, no causa ni defecto de producto confirmado. La comparación permanece fallida. No repetir UI019 ni eliminar texto para pasar. Cierre normal, perfil eliminado y cero residuos. UI020/021 son productos distintos, pendientes de ejecución separada autorizada, no corrección implícita de UI019.
+
+El grupo C V9C [evidencia independiente](../evidence/windows-ui-search-v9c/README.md) confirmó que buscar Men Tshirt produjo exactamente una tarjeta /product_details/2 con la misma etiqueta aumentada “Men  TshirtMen's T-Shirts” y cero coincidencias exactas; UI025 falla. UI024 Blue Top aprobado. UI026–031 no ejecutados por fail-fast. Se registra recurrencia de discrepancia visible por dos caminos, no se presume causa ni se relaja criterio.

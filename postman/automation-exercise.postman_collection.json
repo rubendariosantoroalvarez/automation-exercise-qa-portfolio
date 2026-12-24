@@ -1,0 +1,2046 @@
+{
+  "info": {
+    "name": "Automation Exercise | QA API Portfolio",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pruebas seriales. Carpeta pública sin alta; carpeta de cuenta propia opt-in, ejecutar en orden con demora 2000 ms. No usar credenciales reales."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://automationexercise.com"
+    },
+    {
+      "key": "allow_write",
+      "value": "false"
+    },
+    {
+      "key": "private_recovery_ready",
+      "value": "false"
+    },
+    {
+      "key": "global_stateful_clearance",
+      "value": "false"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.variables.get(\"base_url\") !== \"https://automationexercise.com\" || pm.variables.get(\"qa_halt\") === \"true\") pm.execution.skipRequest();"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "let valid=false; let business=0;",
+          "try {",
+          "  const j=pm.response.json();",
+          "  business=Number(j.responseCode);",
+          "  valid=Boolean(j && /^[0-9]{3}$/.test(String(j.responseCode)) && business>=100 && business<=599);",
+          "} catch (_) {}",
+          "if (!valid || [401,403,429].includes(pm.response.code) || pm.response.code>=500 || [401,403,429].includes(business) || business>=500) {",
+          "  pm.variables.set(\"qa_halt\",\"true\");",
+          "  pm.execution.setNextRequest(null);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Public contracts (18 cases)",
+      "item": [
+        {
+          "name": "API-001 Products catalog",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Products list and fields\",()=>{pm.expect(j.products).to.be.an(\"array\");j.products.forEach(p=>{pm.expect(p).to.include.keys(\"id\",\"name\",\"price\",\"brand\",\"category\");});});pm.test(\"Nonempty and unique IDs\",()=>{pm.expect(j.products.length).above(0);pm.expect(new Set(j.products.map(p=>p.id)).size).eq(j.products.length);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/productsList",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-002 Unsupported product POST",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[405];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not supported\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/productsList",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-003 Brands catalog",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Brands and unique IDs\",()=>{pm.expect(j.brands).to.be.an(\"array\").that.is.not.empty;j.brands.forEach(b=>{pm.expect(b.id).to.be.a(\"number\");pm.expect(b.brand).to.be.a(\"string\");});pm.expect(new Set(j.brands.map(b=>b.id)).size).eq(j.brands.length);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/brandsList",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-004 Unsupported brand PUT",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[405];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not supported\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/brandsList",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-005 Search top",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Products list and fields\",()=>{pm.expect(j.products).to.be.an(\"array\");j.products.forEach(p=>{pm.expect(p).to.include.keys(\"id\",\"name\",\"price\",\"brand\",\"category\");});});pm.test(\"Nonempty unique searched products\",()=>{pm.expect(j.products).not.to.be.empty;pm.expect(new Set(j.products.map(p=>p.id)).size).eq(j.products.length);j.products.forEach(p=>{pm.expect(Number.isInteger(p.id)&&p.id>0).to.be.true;pm.expect(p.name).to.be.a(\"string\").that.is.not.empty;pm.expect(p.price).to.be.a(\"string\").that.is.not.empty;pm.expect(p.brand).to.be.a(\"string\").that.is.not.empty;pm.expect(p.category).to.be.an(\"object\");});});const literalMatches=j.products.filter(p=>typeof p.name===\"string\"&&p.name.toLowerCase().includes(\"top\")).length;console.log(JSON.stringify({criterion:\"exploratory_literal_name\",search_term:\"top\",total:j.products.length,literal_name_matches:literalMatches,literal_name_nonmatches:j.products.length-literalMatches}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-006 Search tshirt",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Products list and fields\",()=>{pm.expect(j.products).to.be.an(\"array\");j.products.forEach(p=>{pm.expect(p).to.include.keys(\"id\",\"name\",\"price\",\"brand\",\"category\");});});pm.test(\"Nonempty unique searched products\",()=>{pm.expect(j.products).not.to.be.empty;pm.expect(new Set(j.products.map(p=>p.id)).size).eq(j.products.length);j.products.forEach(p=>{pm.expect(Number.isInteger(p.id)&&p.id>0).to.be.true;pm.expect(p.name).to.be.a(\"string\").that.is.not.empty;pm.expect(p.price).to.be.a(\"string\").that.is.not.empty;pm.expect(p.brand).to.be.a(\"string\").that.is.not.empty;pm.expect(p.category).to.be.an(\"object\");});});const literalMatches=j.products.filter(p=>typeof p.name===\"string\"&&p.name.toLowerCase().includes(\"tshirt\")).length;console.log(JSON.stringify({criterion:\"exploratory_literal_name\",search_term:\"tshirt\",total:j.products.length,literal_name_matches:literalMatches,literal_name_nonmatches:j.products.length-literalMatches}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "tshirt",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-007 Search jean",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Products list and fields\",()=>{pm.expect(j.products).to.be.an(\"array\");j.products.forEach(p=>{pm.expect(p).to.include.keys(\"id\",\"name\",\"price\",\"brand\",\"category\");});});pm.test(\"Nonempty unique searched products\",()=>{pm.expect(j.products).not.to.be.empty;pm.expect(new Set(j.products.map(p=>p.id)).size).eq(j.products.length);j.products.forEach(p=>{pm.expect(Number.isInteger(p.id)&&p.id>0).to.be.true;pm.expect(p.name).to.be.a(\"string\").that.is.not.empty;pm.expect(p.price).to.be.a(\"string\").that.is.not.empty;pm.expect(p.brand).to.be.a(\"string\").that.is.not.empty;pm.expect(p.category).to.be.an(\"object\");});});const literalMatches=j.products.filter(p=>typeof p.name===\"string\"&&p.name.toLowerCase().includes(\"jean\")).length;console.log(JSON.stringify({criterion:\"exploratory_literal_name\",search_term:\"jean\",total:j.products.length,literal_name_matches:literalMatches,literal_name_nonmatches:j.products.length-literalMatches}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "jean",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-008 Missing search parameter",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"search_product\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-009 Nonexistent product",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Empty products\",()=>pm.expect(j.products).to.eql([]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "qa_nonexistent_7f1e2c",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-010 Empty search exploratory",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200, 400];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Structured result\",()=>{if(Number(j.responseCode)===200)pm.expect(j.products).to.be.an(\"array\");else pm.expect(j.message).to.be.a(\"string\");});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/searchProduct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-011 Missing login email",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"missing\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "synthetic",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-012 Missing login password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"missing\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{unknown_email}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-013 Missing login fields",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"missing\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-014 Unknown synthetic user",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{unknown_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "synthetic",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-015 Unsupported login DELETE",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[405];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not supported\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-016 Empty login email exploratory",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400, 404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "synthetic",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-017 Empty login password exploratory",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400, 404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{unknown_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-018 Unknown user detail exploratory",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"unknown_email\",\"qa-unknown-\"+pm.variables.replaceIn(\"{{$guid}}\")+\"@example.invalid\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400, 404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"No user details\",()=>pm.expect(Boolean(j.user)).to.be.false);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/getUserDetailByEmail?email={{unknown_email}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{unknown_email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Synthetic owned account (7 cases, 10 requests)",
+      "item": [
+        {
+          "name": "API-019 Create own fixture",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const fixtureId=pm.variables.get(\"fixture_nonce\");",
+                  "  if (pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" ||",
+                  "      !/^[0-9a-f]{32}$/.test(fixtureId || \"\") ||",
+                  "      pm.variables.get(\"fixture_email\") !== \"qa-pm-\"+fixtureId+\"@example.invalid\" ||",
+                  "      pm.variables.get(\"fixture_password\") !== \"QAf-\"+fixtureId+\"!\" ||",
+                  "      pm.variables.get(\"fixture_state\") !== \"prepared:\"+fixtureId) {",
+                  "    pm.execution.skipRequest();",
+                  "  } else {",
+                  "    pm.variables.set(\"fixture_state\",\"pending:\"+fixtureId);",
+                  "  }",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"pending:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[201];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"created\"));",
+                  "if ([200,201].includes(pm.response.code) && Number(j.responseCode)===201 &&",
+                  "    typeof j.message==='string' && j.message.toLowerCase().includes(\"created\")) {",
+                  "  pm.variables.set(\"fixture_state\",\"owned:\"+pm.variables.get(\"fixture_nonce\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/createAccount",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "QA Fixture",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Fixture",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Synthetic",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Practice Street 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "A1A1A1",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0000000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-020 Valid owned login",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"exists\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-021 Invalid password (own fixture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "incorrect-synthetic",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-022 Own account detail",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Own identity\",()=>pm.expect(Boolean(j.user && j.user.email===pm.variables.get(\"fixture_email\"))).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/getUserDetailByEmail?email={{fixture_email}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-023 Duplicate owned registration",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[400, 409];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/createAccount",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "QA Fixture",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Fixture",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Synthetic",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Practice Street 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "A1A1A1",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0000000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-024a Update own fixture",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/updateAccount",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "updateAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "QA Fixture Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Fixture",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Synthetic",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Practice Street 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "A1A1A1",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0000000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-024b Read updated fixture",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Updated fields\",()=>{pm.expect(j.user.name).eq(\"QA Fixture Updated\");pm.expect(j.user.city).eq(\"Test City Updated\");});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/getUserDetailByEmail?email={{fixture_email}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-025a Delete own fixture",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"owned:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}",
+                  "",
+                  "if (pm.collectionVariables.get(\"allow_write\")===\"true\" && pm.collectionVariables.get(\"private_recovery_ready\")===\"true\" &&",
+                  "    pm.collectionVariables.get(\"global_stateful_clearance\")===\"true\" &&",
+                  "    pm.variables.get(\"fixture_state\")===\"owned:\"+pm.variables.get(\"fixture_nonce\")) {",
+                  "  pm.variables.set(\"fixture_state\",\"delete_pending:\"+pm.variables.get(\"fixture_nonce\"));",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[200];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"deleted\"));",
+                  "if (pm.response.code===200 && Number(j.responseCode)===200 &&",
+                  "    typeof j.message==='string' && j.message.toLowerCase().includes(\"deleted\")) {",
+                  "  pm.variables.set(\"fixture_state\",\"deleted:\"+pm.variables.get(\"fixture_nonce\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/deleteAccount",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-025b Verify own fixture deleted",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"deleted:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Expected message\",()=>pm.expect(j.message.toLowerCase()).to.include(\"not found\"));",
+                  "if ([200,404].includes(pm.response.code) && Number(j.responseCode)===404 &&",
+                  "    typeof j.message==='string' && j.message.toLowerCase().includes(\"not found\")) {",
+                  "  pm.variables.set(\"fixture_state\",\"login_absent:\"+pm.variables.get(\"fixture_nonce\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/verifyLogin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{fixture_password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "API-025c Verify own detail absent",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.collectionVariables.get(\"allow_write\") !== \"true\" || pm.collectionVariables.get(\"private_recovery_ready\") !== \"true\" || pm.collectionVariables.get(\"global_stateful_clearance\") !== \"true\") pm.execution.skipRequest();",
+                  "if (pm.collectionVariables.get(\"allow_write\") === \"true\") {",
+                  "",
+                  "  const id=pm.variables.get(\"fixture_nonce\");",
+                  "  const email=pm.variables.get(\"fixture_email\");",
+                  "  const pass=pm.variables.get(\"fixture_password\");",
+                  "  const state=pm.variables.get(\"fixture_state\");",
+                  "  if (!/^[0-9a-f]{32}$/.test(id || \"\") ||",
+                  "      email !== \"qa-pm-\"+id+\"@example.invalid\" ||",
+                  "      pass !== \"QAf-\"+id+\"!\" ||",
+                  "      state !== \"login_absent:\"+id) {",
+                  "    pm.execution.skipRequest();",
+                  "  }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j=pm.response.json();",
+                  "const codes=[404];",
+                  "pm.test(\"JSON responseCode\", () => pm.expect(codes).to.include(Number(j.responseCode)));",
+                  "pm.test(\"HTTP and JSON recorded separately\", () => pm.expect([200,Number(j.responseCode)]).to.include(pm.response.code));",
+                  "console.log(JSON.stringify({case:pm.info.requestName,http:pm.response.code,responseCode:Number(j.responseCode)}));",
+                  "pm.test(\"Own detail absent\",()=>pm.expect(Boolean(j.user)).to.be.false);",
+                  "if ([200,404].includes(pm.response.code) && Number(j.responseCode)===404 && !j.user) {",
+                  "  pm.variables.set(\"fixture_state\",\"both_absent:\"+pm.variables.get(\"fixture_nonce\"));",
+                  "  [\"fixture_email\",\"fixture_password\",\"fixture_nonce\",\"fixture_state\"].forEach(k=>pm.variables.unset(k));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/getUserDetailByEmail?email={{fixture_email}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{fixture_email}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# V35 UI057 recovery — independent cleanup, not a test PASS
+Windows local 23 December 2026 UTC−03 (24 December UTC). Exact retained QA profile, positive anonymous state, exact own ID1 quantity1, one normal removal, confirmed empty and anonymous, normal quit, related processes0, only original profile retired final0. Exit0, elapsed 9.5488844 s. No new consent/profile, no checkout click, account or order.
+Actual bounded public metadata: unique A visible within #do_action, one cart table and modal, missing href, effective /view_cart, absent data-toggle and data-target, no form or inline handler. This explains why the explicit native-modal guard could not be verified; a JS binding is not proved. UI057 remains BLOCKED; UI058 not executed.
+Source ZIP SHA256 f87003d347dcdd2f886a1b4a9c72d6c2abf9186f96e8ff6c5c9807fa726914d2.

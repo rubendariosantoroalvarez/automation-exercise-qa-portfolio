@@ -1,0 +1,9 @@
+tests/ui/test_search_filters.py::test_search_known_product[UI-026-sleeveless-dress]
+tests/ui/test_search_filters.py::test_search_known_product[UI-027-winter-top]
+tests/ui/test_search_filters.py::test_search_known_product[UI-028-summer-white-top]
+tests/ui/test_search_filters.py::test_search_known_product[UI-029-fancy-green-top]
+tests/ui/test_search_filters.py::test_search_known_product[UI-030-case-insensitive]
+tests/ui/test_search_filters.py::test_ui_031_search_nonexistent
+
+6 tests collected in 0.02s
+

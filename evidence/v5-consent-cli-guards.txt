@@ -1,0 +1,5 @@
+PASS without_live: pytest usage exit4; no tests executed
+PASS write_enabled: pytest usage exit4; no tests executed
+PASS wrong_budget: pytest usage exit4; no tests executed
+PASS multiple: pytest usage exit4; no tests executed
+PASS wrong_node: pytest usage exit4; no tests executed

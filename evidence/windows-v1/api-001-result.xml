@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.914" timestamp="2026-12-23T18:59:20.031175-03:00" hostname="redacted-host"><testcase classname="tests.api.test_public_contract" name="test_api_001_products_catalog" time="1.824" /></testsuite></testsuites>

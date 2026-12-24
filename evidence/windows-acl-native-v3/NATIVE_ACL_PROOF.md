@@ -1,0 +1,7 @@
+# Windows native recovery ACL proof — V3 — 2026-12-23 UTC
+Candidate ZIP 11522 bytes SHA256 9aa5ae66c50523d3c4e4986e55a42cc7af8b79dfd342bd5a0d32c46d3c50684d.
+Source-only candidate over exact V2 checkpoint SHA256 8c40d77e718b8aee351bbfcd61b4ed6f2133f3f125111dc25af85dbcdf6130fd, 7 safe entries (5 source files, SHA256 manifest, README), five hashes independently verified. Base extracted separately; all original V2 archive files verified byte-identical in the existing V2 copy. Overlay exactly five named files.
+Command from independent QA root: Python portable 3.13.17 scripts/check_windows_recovery_acl.py --confirm-local-only.
+Probe SHA256 1471b43e49c2d5758f2c00f18efbc609a3e5e908cd68f998faa6d7607181ec3b. Native Windows result 6/6 PASS, exit0, wall1.2359125s. No network, browser, website, parent/global ACL edits, real secret payload, payment, account mutation, or publication.
+Opt-in unset in parent before and after the subprocess. Probe script restores its process opt-in in finally. Zero remaining probe directories; successful retirement through verified native handle. The synthetic account fixture was never sent to any site.
+Resource pre-admission samples: UTC 22:31:31.9578799 host8116768 WSL9176876 pswpout63422; 22:31:37.2966740 host8066920 WSL9177424 pswpout63422; 22:31:42.7078304 host8039676 WSL9177712 pswpout63422. Post host8007660 WSL9176020 pswpout63422. Units KiB except pswpout cumulative pages. Native proof only, not a live account lifecycle result. Live writes remain disabled unless separately authorized.

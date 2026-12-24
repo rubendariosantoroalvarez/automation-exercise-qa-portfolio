@@ -1,0 +1,18 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+{"stage": "visible-detail", "expected_path": "/product_details/2", "observed_path": "/product_details/2", "expected_name": "Men  TshirtMen's T-Shirts", "observed_name": "Men  Tshirt", "expected_price": 400, "observed_price": 400, "name_equal": false, "price_equal": true, "path_equal": true}
+FQA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+_ test_detail_matches_listing_and_required_attributes[UI-019-second-product] __
+tests\ui\test_catalog.py:38: in test_detail_matches_listing_and_required_attributes
+    enforce_exact_product_match(listing,observed,urlparse(driver.current_url).path,"visible-detail")
+pages\catalog.py:62: in enforce_exact_product_match
+    raise AssertionError("Selected public product name/price/path mismatch; see bounded diagnostic")
+E   AssertionError: Selected public product name/price/path mismatch; see bounded diagnostic
+- generated xml file: QA_ROOT\portfolio-v9-detail\automation-exercise-qa-portfolio\reports\ui019-v9.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_catalog.py::test_detail_matches_listing_and_required_attributes[UI-019-second-product]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 28.67s

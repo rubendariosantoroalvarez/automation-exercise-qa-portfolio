@@ -1,0 +1,232 @@
+{
+  "forms": [
+    {
+      "action": "/login",
+      "controls": [
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "csrfmiddlewaretoken",
+          "qa": "",
+          "required": false,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "hidden",
+          "visible": false,
+          "willValidate": false
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "email",
+          "qa": "login-email",
+          "required": true,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "email",
+          "visible": true,
+          "willValidate": true
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "password",
+          "qa": "login-password",
+          "required": true,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "password",
+          "visible": true,
+          "willValidate": true
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "/login",
+          "effectiveMethod": "post",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "",
+          "qa": "login-button",
+          "required": false,
+          "submit": true,
+          "tag": "BUTTON",
+          "type": "submit",
+          "visible": true,
+          "willValidate": true
+        }
+      ],
+      "method": "post",
+      "noValidate": false,
+      "target": ""
+    },
+    {
+      "action": "/signup",
+      "controls": [
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "csrfmiddlewaretoken",
+          "qa": "",
+          "required": false,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "hidden",
+          "visible": false,
+          "willValidate": false
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "name",
+          "qa": "signup-name",
+          "required": true,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "text",
+          "visible": true,
+          "willValidate": true
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "email",
+          "qa": "signup-email",
+          "required": true,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "email",
+          "visible": true,
+          "willValidate": true
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "",
+          "effectiveMethod": "",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "form_type",
+          "qa": "",
+          "required": false,
+          "submit": false,
+          "tag": "INPUT",
+          "type": "hidden",
+          "visible": false,
+          "willValidate": false
+        },
+        {
+          "associated": true,
+          "disabled": false,
+          "effectiveAction": "/signup",
+          "effectiveMethod": "post",
+          "effectiveTarget": "",
+          "formNoValidate": false,
+          "name": "",
+          "qa": "signup-button",
+          "required": false,
+          "submit": true,
+          "tag": "BUTTON",
+          "type": "submit",
+          "visible": true,
+          "willValidate": true
+        }
+      ],
+      "method": "post",
+      "noValidate": false,
+      "target": ""
+    }
+  ],
+  "route": "/login",
+  "selectors": [
+    {
+      "count": 1,
+      "selector": ".login-form",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": ".signup-form",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": ".login-form h2",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": ".signup-form h2",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='login-email']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='login-password']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='login-button']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='signup-name']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='signup-email']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": "[data-qa='signup-button']",
+      "visible": 1
+    },
+    {
+      "count": 1,
+      "selector": ".shop-menu a[href='/login']",
+      "visible": 1
+    },
+    {
+      "count": 0,
+      "selector": ".shop-menu a[href='/logout']",
+      "visible": 0
+    },
+    {
+      "count": 0,
+      "selector": ".shop-menu a[href='/delete_account']",
+      "visible": 0
+    }
+  ]
+}

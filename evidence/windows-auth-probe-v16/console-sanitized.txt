@@ -1,0 +1,3 @@
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+AUTH_SURFACE_DIAGNOSTIC: no fill/submit; separate read-only discovery
+AUTH_SURFACE_DIAGNOSTIC: normal quit returned; dedicated temporary profile removed

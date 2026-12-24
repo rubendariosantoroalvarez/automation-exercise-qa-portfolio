@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="28.668" timestamp="2026-12-23T20:05:49.559230-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_catalog" name="test_detail_matches_listing_and_required_attributes[UI-019-second-product]" time="28.285"><failure message="AssertionError: Selected public product name/price/path mismatch; see bounded diagnostic">tests\ui\test_catalog.py:38: in test_detail_matches_listing_and_required_attributes
+    enforce_exact_product_match(listing,observed,urlparse(driver.current_url).path,"visible-detail")
+pages\catalog.py:62: in enforce_exact_product_match
+    raise AssertionError("Selected public product name/price/path mismatch; see bounded diagnostic")
+E   AssertionError: Selected public product name/price/path mismatch; see bounded diagnostic</failure></testcase></testsuite></testsuites>

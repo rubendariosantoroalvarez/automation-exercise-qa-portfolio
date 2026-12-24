@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="4" time="76.630" timestamp="2026-12-23T21:53:23.229104-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_owned_account_checkout" name="test_ui_060_valid_login" time="33.133" /><testcase classname="tests.ui.test_owned_account_checkout" name="test_ui_061_logout" time="37.456" /><testcase classname="tests.ui.test_owned_account_checkout" name="test_ui_062_wrong_password_known_account" time="5.736"><error message="failed on setup with &quot;support.owned_ui.OwnedUIBlocked: OWN_UI_BLOCKED: unverified availability/origin/consent; keep private recovery&quot;">tests\ui\conftest.py:144: in driver
+    owner.prepare(Page(browser))
+support\owned_ui.py:496: in prepare
+    self.assert_anonymous_ui(page)
+support\owned_ui.py:251: in assert_anonymous_ui
+    self.stop("positive anonymous header not confirmed")
+support\owned_ui.py:83: in stop
+    raise OwnedUIBlocked("OWN_UI_BLOCKED: "+message)
+E   support.owned_ui.OwnedUIBlocked: OWN_UI_BLOCKED: positive anonymous header not confirmed
+
+During handling of the above exception, another exception occurred:
+tests\ui\conftest.py:147: in driver
+    owner.finish(Page(browser),Cart(browser),Auth(browser))
+support\owned_ui.py:517: in finish
+    self._healthy(driver)
+support\owned_ui.py:193: in _healthy
+    self.stop("unverified availability/origin/consent; keep private recovery")
+support\owned_ui.py:83: in stop
+    raise OwnedUIBlocked("OWN_UI_BLOCKED: "+message)
+E   support.owned_ui.OwnedUIBlocked: OWN_UI_BLOCKED: unverified availability/origin/consent; keep private recovery</error><error message="failed on teardown with &quot;Failed: OWN_UI_BLOCKED: private recovery unconfirmed; dedicated QA profile retained locally&quot;">OWN_UI_BLOCKED: private recovery unconfirmed; dedicated QA profile retained locally</error></testcase></testsuite></testsuites>

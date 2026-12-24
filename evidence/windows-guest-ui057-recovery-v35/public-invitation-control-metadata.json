@@ -1,0 +1,25 @@
+{
+  "cart_table_count": 1,
+  "controls": [
+    {
+      "aria_disabled": false,
+      "associated_do_action": true,
+      "base_target": "empty",
+      "closest_form": false,
+      "disabled": false,
+      "effective_path": "/view_cart",
+      "has_form_attribute": false,
+      "has_inline_handler": false,
+      "href_category": "missing",
+      "tag": "A",
+      "target_modal": "",
+      "toggle": "",
+      "type": "",
+      "visible": true,
+      "window_target": "empty"
+    }
+  ],
+  "count": 1,
+  "do_action_count": 1,
+  "modal_count": 1
+}

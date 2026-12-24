@@ -1,0 +1,25 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+NEGATIVE_AUTH_STAGE: before-fill
+NEGATIVE_AUTH_STAGE: before-fill anonymous forms confirmed
+NEGATIVE_AUTH_STAGE: before-click anonymous forms confirmed
+NEGATIVE_AUTH_STAGE: click-about-to-dispatch
+NEGATIVE_AUTH_STAGE: native-click-returned
+NEGATIVE_AUTH_STAGE: after-click anonymous forms confirmed
+NEGATIVE_AUTH: one native synthetic form action; anonymous surface rechecked
+.QA_PROFILE: normal quit returned; dedicated temporary profile removed
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+NEGATIVE_AUTH_STAGE: before-fill
+NEGATIVE_AUTH_STAGE: before-fill anonymous forms confirmed
+NEGATIVE_AUTH_STAGE: before-click anonymous forms confirmed
+NEGATIVE_AUTH_STAGE: click-about-to-dispatch
+NEGATIVE_AUTH_STAGE: native-click-returned
+NEGATIVE_AUTH_STAGE: after-click anonymous forms confirmed
+NEGATIVE_AUTH: one native synthetic form action; anonymous surface rechecked
+.QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-v17-negative\automation-exercise-qa-portfolio\reports\ui-negative_signup_validation-v17.xml -
+2 passed in 46.10s

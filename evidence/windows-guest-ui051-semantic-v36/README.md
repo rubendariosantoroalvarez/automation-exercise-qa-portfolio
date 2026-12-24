@@ -1,0 +1,4 @@
+# V36 corrected UI051 actual revalidation
+
+Windows 23 December local UTC−03 (24 December UTC). One actual PASS. Exact identity, unit price, quantity and totals of both synthetic guest lines; ID1 exact name, ID2 full case-sensitive whitespace comparison. The raw name difference warning was absent: strict raw ID2 equality was reached in this run, actual strings not logged. The earlier mismatch did not reproduce. Do not claim live normalization consumed or a site correction. Original V28 failure and V31 four-field/DOM diagnostic preserved. Narrow whitespace policy separately exercised offline. Native modal close and own cleanup completed, anonymous empty cart and normal quit, process/profile0. Global metadata 30 project copies/31 temp parents with zero recovery records; JUnit 28.08 s, wall29.738 s, exit0.
+Source ZIP SHA256 035a1ff575091af86b01a5be4fd3e3ba34ede6fe1fbbf2a5ddd80fdb0a7e119b.

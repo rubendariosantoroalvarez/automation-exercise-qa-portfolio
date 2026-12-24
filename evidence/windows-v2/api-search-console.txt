@@ -1,0 +1,9 @@
+{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 2160, "sequence": 1}
+{"search_term": "top", "criterion": "exploratory_literal_name", "total": 14, "literal_name_matches": 12, "literal_name_nonmatches": 2}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 519, "sequence": 2}
+{"search_term": "tshirt", "criterion": "exploratory_literal_name", "total": 6, "literal_name_matches": 2, "literal_name_nonmatches": 4}
+.{"method": "POST", "endpoint": "/api/searchProduct", "http": 200, "responseCode": 200, "elapsed_ms": 485, "sequence": 3}
+{"search_term": "jean", "criterion": "exploratory_literal_name", "total": 3, "literal_name_matches": 3, "literal_name_nonmatches": 0}
+.
+- generated xml file: QA_ROOT\private-api-search-v2\result.xml -
+3 passed in 4.73s

@@ -1,0 +1,24 @@
+GLOBAL external inventory copies=30 temps=31 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 30 known copies, 31 temporary parents, zero recovery/profile entries
+tests/ui/test_cart.py::test_ui_051_two_distinct_products
+
+- generated xml file: QA_ROOT\portfolio-guest-v36\automation-exercise-qa-portfolio\reports\ui-guest_semantic_retest_051-v33.xml -
+1 test collected in 0.07s
+PRE guard hostKiB=11246036 wslKiB=9158604 pswpout=63422
+PRE guard hostKiB=11213684 wslKiB=9157792 pswpout=63422
+PRE guard hostKiB=11214328 wslKiB=9157892 pswpout=63422
+DISPATCH only exact UI051 ID2 whitespace-only revised criterion
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 30 known copies, 31 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-guest-v36\automation-exercise-qa-portfolio\reports\ui-guest_semantic_retest_051-v33.xml -
+1 passed in 28.08s
+RUN exit=0 elapsed_seconds=29.7380898
+POST guard hostKiB=11205816 wslKiB=9157504 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

@@ -1,0 +1,32 @@
+PRE: exact sole canonical owner-current record and profile, nonreparse, matching QA processes zero, proof/source verified, externally attested no effect attempted; V44 exact corrected source SHA pin
+DISPATCH local inert ACL read/retire exact record only, no site/API/browser
+INERT_UI062_STAGE: os:before
+INERT_UI062_STAGE: os:after
+INERT_UI062_STAGE: attestation:before
+INERT_UI062_STAGE: attestation:after
+INERT_UI062_STAGE: cwd:before
+INERT_UI062_STAGE: cwd:after
+INERT_UI062_STAGE: source:before
+INERT_UI062_STAGE: source:after
+INERT_UI062_STAGE: proof-zip:before
+INERT_UI062_STAGE: proof-zip:after
+INERT_UI062_STAGE: proof-members:before
+INERT_UI062_STAGE: proof-members:after
+INERT_UI062_STAGE: sole-record:before
+INERT_UI062_STAGE: sole-record:after
+INERT_UI062_STAGE: native-store:before
+INERT_UI062_STAGE: native-store:after
+INERT_UI062_STAGE: native-read:before
+INERT_UI062_STAGE: native-read:after
+INERT_UI062_STAGE: schema:before
+INERT_UI062_STAGE: schema:after
+INERT_UI062_STAGE: native-retire:before
+INERT_UI062_STAGE: native-retire:after
+INERT_UI062_STAGE: verify-zero:before
+INERT_UI062_STAGE: verify-zero:after
+INERT_UI062: exact pre-effect private record retired via native ACL identity; no site/API/browser action
+INERT_UI062_VERIFIED_LOCAL_RECORD_ZERO: external runner may retire ONLY original exact profile after independent process/owner/metadata recheck
+RECOVERY exit=0 elapsed_seconds=0.3242657 ACL_optin_enabled=False
+POST local record_count=0 matching_QA_processes=0
+RETIRE exact original QA profile only after verified native inert record retirement/proc0
+FINAL retained directory count=0 record_count=0 matching_QA_processes=0

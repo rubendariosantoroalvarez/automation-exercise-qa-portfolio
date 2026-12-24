@@ -1,0 +1,10 @@
+{"event": "profile_verified", "match": true, "pid": 1904}
+{"event": "panel_inventory", "panel_class": "fc-consent-root", "controls_total": 4, "checked_state_count": 0, "action_buttons": [{"label": "Consentir", "class": "fc-button fc-cta-consent fc-primary-button"}, {"label": "Gestionar opciones", "class": "fc-button fc-cta-manage-options fc-secondary-button"}]}
+{"event": "panel_summary", "partners_211_disclosed": true, "legitimate_interest_disclosed": true, "vendor_preferences_link": false}
+{"event": "featured", "elements": 34, "visible": 0, "visible_text": 0}
+{"event": "normal_ui_action", "action": "open", "index": 3, "label": "Gestionar opciones", "prior_checked": null}
+{"event": "panel_inventory", "panel_class": "fc-consent-root", "controls_total": 34, "checked_state_count": 0, "action_buttons": [{"label": "Preferencias sobre proveedores", "class": "fc-navigation-button fc-manage-vendors"}, {"label": "Aceptar todo", "class": "fc-button fc-data-preferences-accept-all fc-secondary-button"}, {"label": "Confirmar opciones", "class": "fc-button fc-confirm-choices fc-primary-button"}]}
+{"event": "panel_summary", "partners_211_disclosed": false, "legitimate_interest_disclosed": true, "vendor_preferences_link": true}
+{"event": "featured", "elements": 34, "visible": 0, "visible_text": 0}
+{"event": "HOLD_NO_UNVERIFIED_CONFIRMATION"}
+{"event": "quit_returned", "driver_exit": 0}

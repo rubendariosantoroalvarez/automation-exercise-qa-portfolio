@@ -1,0 +1,14 @@
+Fsssssssssssssssss
+=================================== FAILURES ===================================
+________________________ test_api_001_products_catalog _________________________
+Transporte indisponible: ReadTimeout
+
+During handling of the above exception, another exception occurred:
+Transporte indisponible: ReadTimeout
+- generated xml file: docs/api-public-junit.xml -
+=========================== short test summary info ============================
+SKIPPED [17] api/pytest_helpers.py:6: Circuito de disponibilidad abierto; no se reintenta
+FAILED tests/api/test_public_contract.py::test_api_001_products_catalog - Fai...
+1 failed, 17 skipped in 8.08s
+
+Exit status: 1

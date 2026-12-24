@@ -1,0 +1,16 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+.....FQA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+_ test_detail_matches_listing_and_required_attributes[UI-019-second-product] __
+tests\ui\test_catalog.py:30: in test_detail_matches_listing_and_required_attributes
+    assert (detail["name"],detail["price"]) == (listing.name,listing.price)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+- generated xml file: QA_ROOT\portfolio-v8-readonly\automation-exercise-qa-portfolio\reports\ui-surface_catalog-v8.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_catalog.py::test_detail_matches_listing_and_required_attributes[UI-019-second-product]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 5 passed in 56.80s

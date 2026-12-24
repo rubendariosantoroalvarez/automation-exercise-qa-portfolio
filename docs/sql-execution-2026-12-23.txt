@@ -1,0 +1,7 @@
+Execution: 2026-12-23, isolated Dot Cloud Computer.
+Command: .venv/bin/python -m pytest -q tests/db/test_sqlite_lab.py
+Captured console output:
+...........................                                              [100%]
+27 passed in 0.34s
+Exit status: 0. Pytest duration 0.34s; command wall time 4.7s (including file creation).
+No XML report was requested in this run. No external traffic or actual order.

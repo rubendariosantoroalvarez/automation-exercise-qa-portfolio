@@ -1,0 +1,7 @@
+PASS exact six negative nodes on final read-only base, no site requests
+PASS old-ui001 exit4; collection-only
+PASS old-nav exit4; collection-only
+PASS old-search exit4; collection-only
+PASS write exit4; collection-only
+PASS extra exit4; collection-only
+PASS no-optin exit4; collection-only

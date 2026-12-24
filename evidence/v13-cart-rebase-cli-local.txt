@@ -1,0 +1,7 @@
+PASS guest_quantities 4 exact nodes on final base
+PASS guest_item_operations 4 exact nodes on final base
+PASS guest_persistence_invitation 4 exact nodes on final base
+PASS negative six gate preserved
+PASS old-ui001 exit4; collection-only
+PASS old-nav exit4; collection-only
+PASS mixed exit4; collection-only

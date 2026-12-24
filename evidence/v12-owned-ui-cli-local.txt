@@ -1,0 +1,9 @@
+PASS own_identity 5 exact nodes, no tests executed
+PASS own_checkout_review 2 exact nodes, no tests executed
+PASS own_register_delete 1 exact nodes, no tests executed
+PASS no-write exit4; collection-only
+PASS no-consent exit4; collection-only
+PASS no-failfast exit4; collection-only
+PASS missing exit4; collection-only
+PASS mixed-cart exit4; collection-only
+PASS wrong-budget exit4; collection-only

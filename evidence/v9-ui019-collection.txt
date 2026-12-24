@@ -1,0 +1,3 @@
+tests/ui/test_catalog.py::test_detail_matches_listing_and_required_attributes[UI-019-second-product]
+
+1 test collected in 0.03s

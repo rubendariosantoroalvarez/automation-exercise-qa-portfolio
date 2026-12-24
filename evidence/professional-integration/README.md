@@ -1,0 +1,7 @@
+# Validación local de integración profesional (no sitio, no hosted CI)
+
+Se reprodujo la selección offline completa del workflow manual en el entorno Linux Python 3.12.16 preservado, con reportes fuera del árbol entregable. Antes: 556 PASS / 3 FAIL, 91 live no seleccionadas, 2,65 s. Los tres fallos fueron ImportError al importar conftest por nombre; con todos los tests, el módulo ambiguo se resolvió al conftest anidado de UI y no a la política de colección raíz. La ejecución histórica de framework-only 502/502 se conserva y no había recorrido esta combinación.
+
+Corrección inicial: resolución explícita por plugin registrado raíz, 559 PASS / 0 FAIL, 91 no seleccionadas, 2,68 s. Corrección final más portable: se selecciona sólo el plugin cuya ruta de archivo canónica corresponde exactamente al conftest de la raíz, no por nombre ni clave de registro dependiente del sistema. Resultado 559 PASS / 0 FAIL, 91 live no seleccionadas, 2,89 s. Se modificaron sólo los tres tests offline de política de colección; no se modificaron criterios, código de aplicación, resultados históricos UI/API, ni se contactó el sitio.
+
+Los XML saneados conservan los nodos, tiempos de casos y veredictos de los JUnit reales; se eliminan rutas, nombres de equipo y tracebacks crudos. El JSON resume las identidades de los tres fallos y los SHA-256 de archivos originales de validación privados (no distribuidos con el snapshot). No se ejecutó hosted CI ni instalación nueva. No sumar estas ejecuciones repetidas como nuevos casos remotos.

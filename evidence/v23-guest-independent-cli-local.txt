@@ -1,0 +1,6 @@
+guest_remove_one exact 1 collected
+guest_persistence exact 1 collected
+guest_invitation exact 2 collected
+guest_quantities retired / close-dependent withheld
+guest_item_operations retired / close-dependent withheld
+guest_persistence_invitation retired / close-dependent withheld

@@ -1,0 +1,16 @@
+PRE: exact sole canonical retained profile, owner current user, related Chrome/driver/Python processes zero, no proxy/opt-in, V20 source hash verified
+PRE guard hostKiB=11144248 wslKiB=9160752 pswpout=63422
+PRE guard hostKiB=11170848 wslKiB=9161536 pswpout=63422
+PRE guard hostKiB=11163576 wslKiB=9159412 pswpout=63422
+DISPATCH recovery exact retained profile only
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+GUEST_RECOVERY: cart rows observed exact-owned-product1-qty1
+GUEST_RECOVERY: normal native owned removal returned
+GUEST_RECOVERY: positive anonymous empty cart confirmed
+GUEST_RECOVERY: normal quit returned; profile retained for independent retirement gate
+GUEST_RECOVERY_VERIFIED_EMPTY_AND_QUIT: retire only original exact profile after external process check
+RECOVERY exit=0 elapsed_seconds=10.6157709
+POST guard hostKiB=11053584 wslKiB=9160924 pswpout=63422
+POST related Chrome/driver/Python processes=0
+RETIRE exact original QA profile only after verified empty+quit/proc0
+FINAL retained directory count=0

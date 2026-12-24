@@ -1,0 +1,14 @@
+GLOBAL external inventory copies=22 temps=25 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 22 known copies, 25 temporary parents, zero recovery/profile entries
+PRE guard hostKiB=11175508 wslKiB=9161064 pswpout=63422
+PRE guard hostKiB=11110416 wslKiB=9158208 pswpout=63422
+PRE guard hostKiB=11162680 wslKiB=9160232 pswpout=63422
+DISPATCH only static read-only modal probe no add/click
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 22 known copies, 25 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+CART_MODAL_DIAGNOSTIC {"close_controls": [{"data_bs_dismiss": "", "data_dismiss": "modal", "disabled": false, "has_form": false, "has_inline_handler": false, "modal_associated": true, "tag": "BUTTON", "type": "submit", "type_attribute": "", "visible": false}], "close_count": 1, "modals": 1}
+CART_MODAL_DIAGNOSTIC: static markup only; no add, no modal click, no cart effect
+CART_MODAL_DIAGNOSTIC: normal quit returned; dedicated temporary profile removed
+RUN exit=0 elapsed_seconds=8.549477
+POST guard hostKiB=11141460 wslKiB=9160972 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

@@ -1,0 +1,2 @@
+# V42 local inert recovery HOLD
+Independent local action only; no site/API/browser. Native helper returned generic HOLD, exit1 after 0.1855225s; internal failure stage not observed. Prior and post checks confirmed exact retained record1/profile1, matching QA processes0 and ACL opt-in restored false. No retirement verified. Preserve original; no unchanged retry. Source ZIP SHA 00d7571e50b0fa9365e17126450b8d58af1f9c2957feb7d1ab83329478f2348a.

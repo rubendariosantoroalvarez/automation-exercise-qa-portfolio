@@ -1,0 +1,9 @@
+QA_DRIVER_PID=2532 PROFILE_MATCH=True
+sQA_DRIVER_QUIT_RETURNED process_exit=0
+
+- generated xml file: QA_ROOT\private-ui-cmp-classifier-v2\result.xml -
+- Generated html report: file:///QA_ROOT/private-ui-cmp-classifier-v2/result.html -
+=========================== short test summary info ===========================
+SKIPPED [1] ..\..\venv\Lib\site-packages\pluggy\_execution.py:64: CONSENT_BLOCKED: known privacy prompt; no consent action taken
+1 skipped in 21.03s
+QA_DRIVER_PROCESSES_CREATED=1

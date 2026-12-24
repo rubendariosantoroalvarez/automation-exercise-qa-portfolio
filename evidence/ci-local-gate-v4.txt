@@ -1,0 +1,13 @@
+PASS all_pass: exit=0
+PASS skip_blocked: exit=1
+PASS failure: exit=1
+PASS error: exit=1
+PASS incomplete: exit=1
+PASS duplicate: exit=1
+PASS malformed: exit=1
+PASS missing: exit=1
+CI JUnit gate CLI self-check: 8/8 scenarios, synthetic XML, no live tests.
+PASS workflow YAML BaseLoader, event/job guards, permission, action refs, shell syntax, exact selections (12 API, 8 UI), no write
+PASS actual collection mismatch guard: missing_node
+PASS actual collection mismatch guard: duplicate_node
+PASS actual collection inventory 189; exact nodes compared; checkout no persisted credentials; artifact retention 7 days; final shell syntax

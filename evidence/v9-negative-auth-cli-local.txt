@@ -1,0 +1,16 @@
+tests/ui/test_auth_validation.py::test_ui_010_invalid_credentials
+tests/ui/test_auth_validation.py::test_login_client_validation[UI-011-missing-password]
+tests/ui/test_auth_validation.py::test_login_client_validation[UI-012-missing-email]
+tests/ui/test_auth_validation.py::test_login_client_validation[UI-013-malformed-email]
+tests/ui/test_auth_validation.py::test_signup_client_validation[UI-014-missing-name]
+tests/ui/test_auth_validation.py::test_signup_client_validation[UI-015-malformed-signup-email]
+
+6 tests collected in 0.02s
+
+PASS no-consent exit4; collection-only no site
+PASS mixed-readonly exit4; collection-only no site
+PASS wrong-budget exit4; collection-only no site
+PASS write exit4; collection-only no site
+PASS missing exit4; collection-only no site
+PASS extra exit4; collection-only no site
+PASS no-failfast exit4; collection-only no site

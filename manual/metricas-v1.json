@@ -1,0 +1,14 @@
+{
+  "fecha_utc": "2026-12-23",
+  "suite": "manual",
+  "diseñados": 86,
+  "ejecutados_observación_guiada": 10,
+  "aprobados": 10,
+  "fallidos": 0,
+  "bloqueados": 0,
+  "no_ejecutados": 76,
+  "defectos_confirmados": 0,
+  "cobertura_ejecucion_pct": 11.63,
+  "aprobacion_sobre_ejecutados_pct": 100.0,
+  "nota": "Diez objetivos evaluados en cinco páginas durante un único recorrido guiado en navegador; no diez sesiones separadas. No es evidencia de ejecución humana manual ni validación total."
+}

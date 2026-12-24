@@ -1,0 +1,2 @@
+PASS exact six collection atop V9 main; no tests executed
+PASS mixing valid V9 named read-only group refused, exit4

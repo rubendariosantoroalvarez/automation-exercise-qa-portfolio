@@ -1,0 +1,134 @@
+{
+  "UI060": [
+    {
+      "method": "POST",
+      "endpoint": "/api/createAccount",
+      "http": 200,
+      "responseCode": 201,
+      "elapsed_ms": 3695,
+      "sequence": 1
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 228,
+      "sequence": 2
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 209,
+      "sequence": 3
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 592,
+      "sequence": 4
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 272,
+      "sequence": 5
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/deleteAccount",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 412,
+      "sequence": 6
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 404,
+      "elapsed_ms": 480,
+      "sequence": 7
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 404,
+      "elapsed_ms": 204,
+      "sequence": 8
+    }
+  ],
+  "UI061": [
+    {
+      "method": "POST",
+      "endpoint": "/api/createAccount",
+      "http": 200,
+      "responseCode": 201,
+      "elapsed_ms": 9848,
+      "sequence": 1
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 208,
+      "sequence": 2
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 314,
+      "sequence": 3
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 772,
+      "sequence": 4
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 228,
+      "sequence": 5
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "/api/deleteAccount",
+      "http": 200,
+      "responseCode": 200,
+      "elapsed_ms": 288,
+      "sequence": 6
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/verifyLogin",
+      "http": 200,
+      "responseCode": 404,
+      "elapsed_ms": 265,
+      "sequence": 7
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/getUserDetailByEmail",
+      "http": 200,
+      "responseCode": 404,
+      "elapsed_ms": 228,
+      "sequence": 8
+    }
+  ]
+}

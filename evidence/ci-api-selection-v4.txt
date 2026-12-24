@@ -1,0 +1,14 @@
+tests/api/test_public_contract.py::test_api_001_products_catalog
+tests/api/test_public_contract.py::test_api_002_products_unsupported_post
+tests/api/test_public_contract.py::test_api_003_brands_catalog
+tests/api/test_public_contract.py::test_api_004_brands_unsupported_put
+tests/api/test_public_contract.py::test_documented_search_terms[API-005-top]
+tests/api/test_public_contract.py::test_documented_search_terms[API-006-tshirt]
+tests/api/test_public_contract.py::test_documented_search_terms[API-007-jean]
+tests/api/test_public_contract.py::test_api_008_search_missing_parameter
+tests/api/test_public_contract.py::test_api_009_search_nonexistent_product
+tests/api/test_public_contract.py::test_api_010_search_empty_parameter_exploratory
+tests/api/test_public_contract.py::test_api_011_login_missing_email
+tests/api/test_public_contract.py::test_api_012_login_missing_password
+
+12/18 tests collected (6 deselected) in 0.08s

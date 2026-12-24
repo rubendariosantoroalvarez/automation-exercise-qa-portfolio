@@ -1,0 +1,18 @@
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_CONSENT: single explicit temporary-profile decision; prompt no longer visible
+{"criterion": "original_casefold_heading_membership", "expected_heading": "Men - Tshirts", "observed_heading": "Men -  Tshirts PRODUCTS", "expected_path": "/category_products/3", "observed_path": "/category_products/3", "heading_contains_expected": false, "path_equal": true}
+FQA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+================================== FAILURES ===================================
+_____________________ test_categories[UI-035-men-tshirts] _____________________
+tests\ui\test_search_filters.py:38: in test_categories
+    enforce_heading_membership(heading,catalog.text(".features_items .title"),f"/category_products/{id_}",urlparse(driver.current_url).path)
+pages\catalog.py:112: in enforce_heading_membership
+    raise AssertionError("Expected visible filter heading not contained; see bounded diagnostic")
+E   AssertionError: Expected visible filter heading not contained; see bounded diagnostic
+- generated xml file: QA_ROOT\portfolio-v10-heading\automation-exercise-qa-portfolio\reports\ui-categories_pending-v10.xml -
+=========================== short test summary info ===========================
+FAILED tests/ui/test_search_filters.py::test_categories[UI-035-men-tshirts]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 31.54s

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="29.849" timestamp="2026-12-23T20:23:14.018980-03:00" hostname="QA_HOST"><testcase classname="tests.ui.test_search_filters" name="test_categories[UI-035-men-tshirts]" time="29.779" /></testsuite></testsuites>

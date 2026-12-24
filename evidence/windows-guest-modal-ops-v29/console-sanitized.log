@@ -1,0 +1,42 @@
+GLOBAL external inventory copies=25 temps=28 records=0 profiles=0 matching_QA_processes=0
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 25 known copies, 28 temporary parents, zero recovery/profile entries
+tests/ui/test_cart.py::test_ui_052_repeated_add_accumulates_quantity
+tests/ui/test_cart.py::test_ui_054_remove_one_preserves_other
+tests/ui/test_cart.py::test_ui_056_cart_continues_shopping
+
+- generated xml file: QA_ROOT\portfolio-guest-v29\automation-exercise-qa-portfolio\reports\ui-guest_modal_operations_pending-v29.xml -
+3 tests collected in 0.05s
+PRE guard hostKiB=11021600 wslKiB=9159424 pswpout=63422
+PRE guard hostKiB=10977776 wslKiB=9155844 pswpout=63422
+PRE guard hostKiB=11062816 wslKiB=9158164 pswpout=63422
+DISPATCH only exact UI052/054/056
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 25 known copies, 28 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 25 known copies, 28 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+GLOBAL_QA_CLEARANCE: explicit prior-state attestation, 25 known copies, 28 temporary parents, zero recovery/profile entries
+QA_PROFILE_STARTUP: allowlisted-local-new-tab
+QA_PROFILE: dedicated profile verified at local blank
+QA_GUEST_CART: anonymous empty cart verified before case
+QA_GUEST_CART_MODAL: unique native close control verified; observed-default-submit-without-form
+QA_GUEST_CART_MODAL: normal close returned; same product route and single hidden modal confirmed
+.QA_GUEST_CART: own cart lines retired and empty state verified
+QA_PROFILE: normal quit returned; dedicated temporary profile removed
+
+- generated xml file: QA_ROOT\portfolio-guest-v29\automation-exercise-qa-portfolio\reports\ui-guest_modal_operations_pending-v29.xml -
+3 passed in 74.16s (0:01:14)
+RUN exit=0 elapsed_seconds=75.730343
+POST guard hostKiB=10999460 wslKiB=9159132 pswpout=63422
+POST matching_QA_processes=0 retained_profile_count=0

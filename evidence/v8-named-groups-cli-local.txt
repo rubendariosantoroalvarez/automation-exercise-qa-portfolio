@@ -1,0 +1,11 @@
+surface_catalog 8 exact nodes selected, no tests executed
+detail_surface 2 exact nodes selected, no tests executed
+search_queries 8 exact nodes selected, no tests executed
+categories 7 exact nodes selected, no tests executed
+brands 8 exact nodes selected, no tests executed
+PASS missing_node exit4, no tests executed
+PASS extra_mutation exit4, no tests executed
+PASS wrong_group exit4, no tests executed
+PASS mixed_navigation exit4, no tests executed
+PASS arbitrary_group exit4, no tests executed
+PASS wrong_budget exit4, no tests executed

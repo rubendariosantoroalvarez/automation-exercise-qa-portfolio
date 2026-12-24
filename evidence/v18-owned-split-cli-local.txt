@@ -1,0 +1,7 @@
+own_registration_surface exact 1 collected
+own_identity exact 4 collected
+own_checkout_review exact 2 collected
+own_register_delete exact 1 collected
+without_write rejected
+wrong_scope rejected
+mixed_nodes rejected

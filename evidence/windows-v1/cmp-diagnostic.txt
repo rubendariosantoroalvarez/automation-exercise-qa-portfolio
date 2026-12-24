@@ -1,0 +1,10 @@
+{"event": "profile", "match": true, "driver_pid": 18692}
+{"event": "before", "controls": [{"context": "top", "label": "consentir", "tag": "button", "id": "", "class": "fc-button fc-cta-consent fc-primary-button", "role": "button", "aria-label": "Consentir"}, {"context": "top", "label": "gestionar opciones", "tag": "button", "id": "", "class": "fc-button fc-cta-manage-options fc-secondary-button", "role": "button", "aria-label": "Gestionar opciones"}], "featured": {"card_count": 34, "visible_cards": 3, "name_elements": 34, "visible_name_elements": 0, "nonempty_visible_text": 0, "nonempty_textContent_diagnostic_only": 34}}
+{"event": "explicit_action", "label": "gestionar opciones", "context": "top"}
+{"event": "manage_options", "controls": [{"context": "top", "label": "aceptar todo", "tag": "button", "id": "", "class": "fc-button fc-data-preferences-accept-all fc-secondary-button", "role": "button", "aria-label": "Aceptar todo"}, {"context": "top", "label": "confirmar opciones", "tag": "button", "id": "", "class": "fc-button fc-confirm-choices fc-primary-button", "role": "button", "aria-label": "Confirmar opciones"}], "featured": {"card_count": 34, "visible_cards": 3, "name_elements": 34, "visible_name_elements": 0, "nonempty_visible_text": 0, "nonempty_textContent_diagnostic_only": 34}}
+{"event": "HOLD_NO_UNIQUE_EXPLICIT_REJECT"}
+{"event": "quit_returned", "process_exit": 0}
+DIAGNOSTIC_EXIT=2 ELAPSED_S=63.86
+REMAINING_QA_PROCESS_COUNT=0
+POST_HOST_KIB=8879764 POST_WSL_KIB=8699272 POST_pswpout=54328
+
